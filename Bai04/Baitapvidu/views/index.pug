@@ -1,0 +1,99 @@
+
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Express Pug Template
+        style.
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+                font-family: Arial, sans-serif;
+                color: #f1f5f9;
+                background:
+                    radial-gradient(circle at 15% 20%, #123b68, transparent 35%),
+                    radial-gradient(circle at 85% 80%, #123c65, transparent 35%),
+                    #071426;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 800px;
+                padding: 55px 35px;
+                text-align: center;
+                border: 1px solid rgba(96, 165, 250, 0.3);
+                border-radius: 25px;
+                background: rgba(15, 35, 60, 0.82);
+                box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+            }
+
+            .tag {
+                color: #7dd3fc;
+                letter-spacing: 3px;
+                font-size: 13px;
+                margin-bottom: 25px;
+            }
+
+            h1 {
+                font-size: 45px;
+                margin-bottom: 25px;
+            }
+
+            .gradient {
+                background: linear-gradient(90deg, #60a5fa, #22d3ee);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .message {
+                padding: 25px;
+                margin: 25px auto;
+                border-radius: 15px;
+                background: rgba(30, 64, 110, 0.3);
+                color: #dbeafe;
+                line-height: 1.8;
+            }
+
+            .student {
+                margin-top: 35px;
+                padding-top: 22px;
+                border-top: 1px solid rgba(148, 163, 184, 0.2);
+            }
+
+            .student-name {
+                color: #60a5fa;
+                font-weight: bold;
+                letter-spacing: 2px;
+                margin-bottom: 8px;
+            }
+
+            .student-id {
+                color: #94a3b8;
+                font-size: 13px;
+            }
+
+    body
+        main.card
+            .tag EXPRESS FRAMEWORK · PUG TEMPLATE
+
+            h1
+                | Welcome to 
+                span.gradient Express Pug!
+
+            .message
+                h2 Xin chào, #{name}!
+                p Chào mừng bạn đến với ứng dụng sử dụng Pug Template Engine.
+
+            footer.student
+                .student-name= name.toUpperCase()
+                .student-id MSSV: #{studentId}

@@ -1,0 +1,168 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title MVC Calculator - Le Ngoc Khoi
+    link(rel="stylesheet" href="/styles.css")
+  body
+    main.calculator
+      header.brand
+        p.brand-label EXPRESS FRAMEWORK
+        h1 MVC CALCULATOR
+        p.student Lê Ngọc Khôi · CDCNTT18B16
+
+      section.screen(
+        data-result=result !== null ? result : ''
+        data-num1=num1 || ''
+        data-num2=num2 || ''
+        data-operator=operator || 'add'
+        data-error=error || ''
+      )
+        p.screen-label MÀN HÌNH
+        p.expression#expression
+          if result !== null
+            | #{num1} #{operator === 'add' ? '+' : operator === 'subtract' ? '−' : operator === 'multiply' ? '×' : '÷'} #{num2} =
+          else if error
+            | Phép tính không hợp lệ
+          else
+            | READY TO CALCULATE
+        h2#display
+          if error
+            | ERROR
+          else if result !== null
+            = result
+          else
+            | 0
+        if error
+          p.error-message= error
+
+      form#calculatorForm(method="POST" action="/calculate")
+        input#num1(type="hidden" name="num1")
+        input#num2(type="hidden" name="num2")
+        input#operator(type="hidden" name="operator" value="add")
+
+        section.keypad
+          button.key.function(type="button" data-action="clear") AC
+          button.key.function(type="button" data-action="delete") DEL
+          button.key.operator(type="button" data-operator="divide") ÷
+          button.key.operator(type="button" data-operator="multiply") ×
+
+          button.key(type="button" data-number="7") 7
+          button.key(type="button" data-number="8") 8
+          button.key(type="button" data-number="9") 9
+          button.key.operator(type="button" data-operator="subtract") −
+
+          button.key(type="button" data-number="4") 4
+          button.key(type="button" data-number="5") 5
+          button.key(type="button" data-number="6") 6
+          button.key.operator(type="button" data-operator="add") +
+
+          button.key(type="button" data-number="1") 1
+          button.key(type="button" data-number="2") 2
+          button.key(type="button" data-number="3") 3
+          button.key.equals(type="submit") =
+
+          button.key.zero(type="button" data-number="0") 0
+          button.key(type="button" data-action="decimal") .
+      
+      footer.footer
+        span EXPRESS MVC PROJECT
+        span NODE.JS · PUG
+
+    script.
+      const screen = document.querySelector('.screen');
+      const display = document.getElementById('display');
+      const expression = document.getElementById('expression');
+      const form = document.getElementById('calculatorForm');
+
+      let current = screen.dataset.result !== ''
+        ? String(screen.dataset.result)
+        : '0';
+      let firstNumber = null;
+      let selectedOperator = null;
+      let shouldReset = false;
+
+      const symbols = {
+        add: '+',
+        subtract: '−',
+        multiply: '×',
+        divide: '÷'
+      };
+
+      function updateDisplay() {
+        display.textContent = current;
+      }
+
+      function clearCalculator() {
+        current = '0';
+        firstNumber = null;
+        selectedOperator = null;
+        shouldReset = false;
+        expression.textContent = 'READY TO CALCULATE';
+        updateDisplay();
+      }
+
+      function chooseOperator(operator) {
+        if (current === 'ERROR') return;
+        firstNumber = current;
+        selectedOperator = operator;
+        shouldReset = true;
+        expression.textContent = `${firstNumber} ${symbols[operator]}`;
+      }
+
+      document.querySelectorAll('[data-number]').forEach(button => {
+        button.addEventListener('click', () => {
+          const number = button.dataset.number;
+
+          if (shouldReset || current === '0' || current === 'ERROR') {
+            current = number;
+            shouldReset = false;
+          } else if (current.length < 12) {
+            current += number;
+          }
+
+          updateDisplay();
+        });
+      });
+
+      document.querySelectorAll('[data-operator]').forEach(button => {
+        button.addEventListener('click', () => {
+          chooseOperator(button.dataset.operator);
+        });
+      });
+
+      document.querySelector('[data-action="clear"]').addEventListener('click', clearCalculator);
+
+      document.querySelector('[data-action="delete"]').addEventListener('click', () => {
+        if (current === 'ERROR' || shouldReset) {
+          current = '0';
+          shouldReset = false;
+        } else {
+          current = current.length > 1 ? current.slice(0, -1) : '0';
+        }
+        updateDisplay();
+      });
+
+      document.querySelector('[data-action="decimal"]').addEventListener('click', () => {
+        if (shouldReset || current === 'ERROR') {
+          current = '0.';
+          shouldReset = false;
+        } else if (!current.includes('.')) {
+          current += '.';
+        }
+        updateDisplay();
+      });
+
+      form.addEventListener('submit', event => {
+        if (firstNumber === null || selectedOperator === null) {
+          event.preventDefault();
+          expression.textContent = 'HÃY CHỌN PHÉP TÍNH';
+          return;
+        }
+
+        document.getElementById('num1').value = firstNumber;
+        document.getElementById('num2').value = current;
+        document.getElementById('operator').value = selectedOperator;
+      });
