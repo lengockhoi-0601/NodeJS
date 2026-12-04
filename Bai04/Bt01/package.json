@@ -1,0 +1,13 @@
+{
+  "name": "khoi-personal-portfolio",
+  "version": "1.0.0",
+  "description": "Website portfolio cá nhân của Lê Ngọc Khôi - xây dựng với Node.js và Express",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
