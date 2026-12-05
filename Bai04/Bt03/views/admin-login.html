@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Access | KHOI ACCESS SYSTEM</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin-login-page">
+
+    <nav class="navbar">
+        <a href="/" class="logo">KHOI<span>.</span>ACCESS</a>
+        <a href="/" class="back-home">
+            <i data-lucide="arrow-left"></i>
+            Trang chủ
+        </a>
+    </nav>
+
+    <main class="login-wrapper">
+        <div class="login-decoration decoration-one"></div>
+        <div class="login-decoration decoration-two"></div>
+
+        <section class="login-card">
+            <div class="login-icon">
+                <i data-lucide="shield-check"></i>
+            </div>
+
+            <span class="login-label">SECURE ADMINISTRATION</span>
+
+            <h1>Khu vực <span>quản trị.</span></h1>
+
+            <p class="login-description">
+                Vui lòng xác thực mã truy cập để tiếp tục vào hệ thống quản trị.
+            </p>
+
+            <form action="/admin" method="GET" class="login-form">
+                <label for="code">Mã truy cập</label>
+
+                <div class="login-input-wrapper">
+                    <i data-lucide="lock"></i>
+                    <input
+                        type="password"
+                        id="code"
+                        name="code"
+                        placeholder="Nhập mã truy cập..."
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+
+                <button type="submit" class="login-button">
+                    Xác thực truy cập
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="login-security">
+                <i data-lucide="shield-check"></i>
+                <span>Kết nối được bảo vệ bởi hệ thống kiểm soát truy cập</span>
+            </div>
+        </section>
+
+        <p class="login-footer">
+            KHOI ACCESS SYSTEM · LÊ NGỌC KHÔI · CDCNTT18B16
+        </p>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

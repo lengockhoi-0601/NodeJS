@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Analytics | KHOI ACCESS SYSTEM</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="stats-page">
+
+    <nav class="navbar">
+        <a href="/" class="logo">KHOI<span>.</span>ACCESS</a>
+
+        <div class="stats-nav-links">
+            <a href="/">Trang chủ</a>
+            <a href="/news">Tin tức</a>
+            <a href="/admin?code=KHOI2026">Quản trị</a>
+        </div>
+    </nav>
+
+    <main class="stats-container">
+
+        <section class="stats-hero">
+            <div>
+                <span class="stats-eyebrow">SYSTEM ANALYTICS / REAL-TIME MONITORING</span>
+                <h1>Thống kê <span>hệ thống.</span></h1>
+                <p>Theo dõi lưu lượng truy cập và tình trạng phản hồi HTTP của máy chủ.</p>
+            </div>
+
+            <div class="stats-hero-icon">
+                <i data-lucide="chart-no-axes-combined"></i>
+            </div>
+        </section>
+
+        <div class="stats-status-bar">
+            <div class="stats-status-left">
+                <span class="stats-pulse"></span>
+                SERVER MONITORING ACTIVE
+            </div>
+            <span id="lastUpdated">Đang tải dữ liệu...</span>
+        </div>
+
+        <section class="stats-cards">
+
+            <article class="stats-card">
+                <div class="stats-card-top">
+                    <span>Tổng lượt truy cập</span>
+                    <div class="stats-card-icon blue">
+                        <i data-lucide="activity"></i>
+                    </div>
+                </div>
+                <h2 id="totalRequests">--</h2>
+                <p>Tổng request được ghi nhận</p>
+            </article>
+
+            <article class="stats-card">
+                <div class="stats-card-top">
+                    <span>HTTP 200</span>
+                    <div class="stats-card-icon green">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                </div>
+                <h2 id="successRequests">--</h2>
+                <p>Yêu cầu xử lý thành công</p>
+            </article>
+
+            <article class="stats-card">
+                <div class="stats-card-top">
+                    <span>HTTP 403</span>
+                    <div class="stats-card-icon orange">
+                        <i data-lucide="shield-alert"></i>
+                    </div>
+                </div>
+                <h2 id="forbiddenRequests">--</h2>
+                <p>Yêu cầu bị từ chối truy cập</p>
+            </article>
+
+            <article class="stats-card">
+                <div class="stats-card-top">
+                    <span>HTTP 404</span>
+                    <div class="stats-card-icon purple">
+                        <i data-lucide="file-warning"></i>
+                    </div>
+                </div>
+                <h2 id="notFoundRequests">--</h2>
+                <p>Không tìm thấy tài nguyên</p>
+            </article>
+
+        </section>
+
+        <section class="stats-main-grid">
+
+            <article class="stats-panel">
+                <div class="stats-panel-heading">
+                    <div>
+                        <span>HTTP RESPONSE ANALYSIS</span>
+                        <h3>Phân tích phản hồi máy chủ</h3>
+                    </div>
+                    <i data-lucide="chart-pie"></i>
+                </div>
+
+                <div class="response-chart">
+                    <div class="donut-chart" id="donutChart">
+                        <div class="donut-center">
+                            <strong id="chartTotal">0</strong>
+                            <span>REQUESTS</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-legend">
+                        <div>
+                            <span class="legend-dot green-dot"></span>
+                            <span>HTTP 200</span>
+                            <strong id="legend200">0</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot orange-dot"></span>
+                            <span>HTTP 403</span>
+                            <strong id="legend403">0</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot purple-dot"></span>
+                            <span>HTTP 404</span>
+                            <strong id="legend404">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="stats-note">
+                    Biểu đồ thể hiện tỷ lệ các mã phản hồi HTTP đã ghi nhận.
+                </p>
+            </article>
+
+            <article class="stats-panel">
+                <div class="stats-panel-heading">
+                    <div>
+                        <span>SERVER HEALTH</span>
+                        <h3>Tình trạng hệ thống</h3>
+                    </div>
+                    <i data-lucide="server"></i>
+                </div>
+
+                <div class="health-status">
+                    <div class="health-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <div>
+                        <strong>Server Online</strong>
+                        <span>Máy chủ đang hoạt động</span>
+                    </div>
+                    <span class="health-badge">ACTIVE</span>
+                </div>
+
+                <div class="health-row">
+                    <span>Request Logger</span>
+                    <strong>ENABLED</strong>
+                </div>
+
+                <div class="health-row">
+                    <span>Request Counter</span>
+                    <strong>ENABLED</strong>
+                </div>
+
+                <div class="health-row">
+                    <span>Access Control</span>
+                    <strong>ENABLED</strong>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="stats-panel stats-log-panel">
+            <div class="stats-panel-heading">
+                <div>
+                    <span>ACCESS MONITORING</span>
+                    <h3>Nhật ký hoạt động</h3>
+                </div>
+                <span class="log-label">SERVER LOGS</span>
+            </div>
+
+            <div class="log-empty">
+                <i data-lucide="terminal"></i>
+                <div>
+                    <strong>Nhật ký chi tiết đang được ghi tại Server Logs</strong>
+                    <p>Kiểm tra Terminal hoặc mục Logs trên Render để xem thời gian, HTTP method và URL của từng request.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="stats-footer">
+            <span>© 2026 KHOI ACCESS SYSTEM</span>
+            <span>DEVELOPED BY LÊ NGỌC KHÔI · CDCNTT18B16</span>
+        </footer>
+
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+
+        async function loadStats() {
+            try {
+                const response = await fetch("/api/stats");
+
+                if (!response.ok) {
+                    throw new Error("Không thể tải dữ liệu");
+                }
+
+                const data = await response.json();
+
+                const total = data.totalRequests || 0;
+                const success = data.successRequests || 0;
+                const forbidden = data.forbiddenRequests || 0;
+                const notFound = data.notFoundRequests || 0;
+
+                document.getElementById("totalRequests").textContent = total;
+                document.getElementById("successRequests").textContent = success;
+                document.getElementById("forbiddenRequests").textContent = forbidden;
+                document.getElementById("notFoundRequests").textContent = notFound;
+
+                document.getElementById("chartTotal").textContent = total;
+                document.getElementById("legend200").textContent = success;
+                document.getElementById("legend403").textContent = forbidden;
+                document.getElementById("legend404").textContent = notFound;
+
+                const counted = success + forbidden + notFound;
+                let p200 = 0;
+                let p403 = 0;
+                let p404 = 0;
+
+                if (counted > 0) {
+                    p200 = success / counted * 100;
+                    p403 = forbidden / counted * 100;
+                    p404 = notFound / counted * 100;
+                }
+
+                document.getElementById("donutChart").style.background =
+                    `conic-gradient(
+                        #10b981 0% ${p200}%,
+                        #f97316 ${p200}% ${p200 + p403}%,
+                        #8b5cf6 ${p200 + p403}% 100%
+                    )`;
+
+                document.getElementById("lastUpdated").textContent =
+                    "Cập nhật: " + new Date().toLocaleTimeString("vi-VN");
+
+            } catch (error) {
+                console.error(error);
+                document.getElementById("lastUpdated").textContent =
+                    "Không thể kết nối máy chủ";
+            }
+        }
+
+        loadStats();
+        setInterval(loadStats, 5000);
+    </script>
+
+</body>
+</html>

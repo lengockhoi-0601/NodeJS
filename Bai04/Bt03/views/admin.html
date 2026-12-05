@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | KHOI ACCESS SYSTEM</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin-dashboard-page">
+
+    <aside class="admin-sidebar">
+        <a href="/" class="logo">KHOI<span>.</span>ACCESS</a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <a href="/admin?code=KHOI2026" class="sidebar-link active">
+            <i data-lucide="layout-dashboard"></i>
+            Tổng quan
+        </a>
+
+        <a href="/stats" class="sidebar-link">
+            <i data-lucide="chart-no-axes-combined"></i>
+            Thống kê hệ thống
+        </a>
+
+        <a href="/news" class="sidebar-link">
+            <i data-lucide="newspaper"></i>
+            Tin tức
+        </a>
+
+        <div class="sidebar-label sidebar-label-bottom">SYSTEM</div>
+
+        <div class="sidebar-security">
+            <div class="security-indicator"></div>
+            <div>
+                <strong>System Protected</strong>
+                <span>Access monitoring active</span>
+            </div>
+        </div>
+
+        <div class="sidebar-author">
+            <div class="author-avatar">K</div>
+            <div>
+                <strong>Lê Ngọc Khôi</strong>
+                <span>Administrator</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-breadcrumb">WORKSPACE / OVERVIEW</span>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="admin-top-actions">
+                <span class="admin-live">
+                    <span></span> SYSTEM ONLINE
+                </span>
+
+                <a href="/" class="admin-home-link">
+                    <i data-lucide="house"></i>
+                    Trang chủ
+                </a>
+            </div>
+        </header>
+
+        <section class="admin-welcome">
+            <div>
+                <span>WELCOME BACK, ADMINISTRATOR</span>
+                <h2>Xin chào, Khôi! <span>✦</span></h2>
+                <p>Chào mừng bạn đến với trung tâm quản trị KHOI ACCESS SYSTEM.</p>
+            </div>
+
+            <div class="welcome-icon">
+                <i data-lucide="shield-check"></i>
+            </div>
+        </section>
+
+        <section class="admin-stats-grid">
+
+            <article class="admin-stat-card">
+                <div class="stat-card-top">
+                    <span>Tổng lượt truy cập</span>
+                    <div class="stat-icon stat-blue">
+                        <i data-lucide="activity"></i>
+                    </div>
+                </div>
+                <h3 id="totalRequests">--</h3>
+                <p>Requests ghi nhận từ khi server khởi động</p>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="stat-card-top">
+                    <span>HTTP thành công</span>
+                    <div class="stat-icon stat-green">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                </div>
+                <h3 id="successRequests">--</h3>
+                <p>Phản hồi HTTP 200</p>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="stat-card-top">
+                    <span>Truy cập bị từ chối</span>
+                    <div class="stat-icon stat-orange">
+                        <i data-lucide="shield-alert"></i>
+                    </div>
+                </div>
+                <h3 id="blockedRequests">--</h3>
+                <p>Phản hồi HTTP 403</p>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="stat-card-top">
+                    <span>Trạng thái hệ thống</span>
+                    <div class="stat-icon stat-purple">
+                        <i data-lucide="server"></i>
+                    </div>
+                </div>
+                <h3 class="online-text">ONLINE</h3>
+                <p>Máy chủ đang hoạt động</p>
+            </article>
+
+        </section>
+
+        <section class="admin-content-grid">
+
+            <article class="admin-panel traffic-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-label">SYSTEM ANALYTICS</span>
+                        <h3>Hoạt động hệ thống</h3>
+                    </div>
+                    <span class="panel-tag">LIVE PREVIEW</span>
+                </div>
+
+                <div class="traffic-chart">
+                    <div class="chart-y-labels">
+                        <span>100</span>
+                        <span>75</span>
+                        <span>50</span>
+                        <span>25</span>
+                        <span>0</span>
+                    </div>
+
+                    <div class="chart-area">
+                        <div class="chart-grid-lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <svg viewBox="0 0 600 190" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#7c3aed" stop-opacity=".25"/>
+                                    <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+
+                            <path d="M0 145 C50 130 65 90 110 110 S180 150 220 95 S290 75 330 100 S390 125 430 65 S510 90 550 40 S580 50 600 25 L600 190 L0 190 Z"
+                                fill="url(#chartGradient)"/>
+
+                            <path d="M0 145 C50 130 65 90 110 110 S180 150 220 95 S290 75 330 100 S390 125 430 65 S510 90 550 40 S580 50 600 25"
+                                fill="none"
+                                stroke="#7c3aed"
+                                stroke-width="3"
+                                vector-effect="non-scaling-stroke"
+                                stroke-linecap="round"/>
+                        </svg>
+
+                        <div class="chart-x-labels">
+                            <span>00:00</span>
+                            <span>04:00</span>
+                            <span>08:00</span>
+                            <span>12:00</span>
+                            <span>16:00</span>
+                            <span>20:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="chart-note">
+                    <i data-lucide="info"></i>
+                    Biểu đồ minh họa giao diện, chưa phản ánh dữ liệu lưu trữ theo thời gian.
+                </p>
+            </article>
+
+            <article class="admin-panel security-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-label">SECURITY STATUS</span>
+                        <h3>Bảo mật hệ thống</h3>
+                    </div>
+                </div>
+
+                <div class="security-main-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+
+                <h4>Protection Active</h4>
+                <p>Hệ thống kiểm soát truy cập đang hoạt động.</p>
+
+                <div class="security-detail">
+                    <span>Access Control</span>
+                    <strong>ACTIVE</strong>
+                </div>
+
+                <div class="security-detail">
+                    <span>Request Logger</span>
+                    <strong>ACTIVE</strong>
+                </div>
+
+                <div class="security-detail">
+                    <span>Server Status</span>
+                    <strong>ONLINE</strong>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="admin-panel activity-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-label">RECENT ACTIVITY</span>
+                    <h3>Nhật ký truy cập</h3>
+                </div>
+
+                <a href="/stats" class="view-all-link">
+                    Xem thống kê
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div class="activity-placeholder">
+                <i data-lucide="clipboard-list"></i>
+                <div>
+                    <strong>Nhật ký chi tiết</strong>
+                    <p>Xem nhật ký request trực tiếp trong Server Logs hoặc trang thống kê hệ thống.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="admin-footer">
+            <span>© 2026 KHOI ACCESS SYSTEM</span>
+            <span>DESIGNED BY LÊ NGỌC KHÔI · CDCNTT18B16</span>
+        </footer>
+
+    </main>
+
+    
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+
+    async function loadDashboardStats() {
+        try {
+            const response = await fetch("/api/stats");
+
+            if (!response.ok) {
+                throw new Error("Không thể tải dữ liệu thống kê");
+            }
+
+            const stats = await response.json();
+
+            document.getElementById("totalRequests").textContent =
+                stats.totalRequests;
+
+            document.getElementById("successRequests").textContent =
+                stats.successRequests;
+
+            document.getElementById("blockedRequests").textContent =
+                stats.forbiddenRequests;
+
+        } catch (error) {
+            console.error("Dashboard error:", error);
+
+            document.getElementById("totalRequests").textContent = "N/A";
+            document.getElementById("successRequests").textContent = "N/A";
+            document.getElementById("blockedRequests").textContent = "N/A";
+        }
+    }
+
+    loadDashboardStats();
+
+    // Cap nhat thong ke moi 5 giay
+    setInterval(loadDashboardStats, 5000);
+</script>
+</body>
+</html>

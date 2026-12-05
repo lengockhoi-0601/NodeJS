@@ -1,0 +1,176 @@
+ 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Explorer | KHOI ACCESS SYSTEM</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="api-page">
+
+    <nav class="navbar">
+        <a href="/" class="logo">KHOI<span>.</span>ACCESS</a>
+        <div class="nav-links">
+            <a href="/">Trang chủ</a>
+            <a href="/news">Tin tức</a>
+            <a href="/stats">Thống kê</a>
+            <a href="/admin" class="nav-button">Quản trị ↗</a>
+        </div>
+    </nav>
+
+    <main class="api-container">
+
+        <section class="api-hero">
+            <span class="api-tag">✦ DEVELOPER TOOLS</span>
+            <h1>API <span>Explorer.</span></h1>
+            <p>
+                Theo dõi và kiểm tra dữ liệu thống kê được cung cấp
+                trực tiếp từ KHOI ACCESS SYSTEM.
+            </p>
+        </section>
+
+        <section class="api-content">
+
+            <div class="api-info-card">
+                <div class="api-info-heading">
+                    <div>
+                        <span class="api-small-label">ENDPOINT INFORMATION</span>
+                        <h2>Statistics API</h2>
+                    </div>
+                    <span class="api-live"><i></i> LIVE</span>
+                </div>
+
+                <div class="api-endpoint">
+                    <span class="api-method">GET</span>
+                    <code>/api/stats</code>
+                    <button id="copyApi" type="button">Copy URL</button>
+                </div>
+
+                <div class="api-meta">
+                    <div>
+                        <small>Response format</small>
+                        <strong>application/json</strong>
+                    </div>
+                    <div>
+                        <small>HTTP Status</small>
+                        <strong id="apiStatus">Đang tải...</strong>
+                    </div>
+                    <div>
+                        <small>Last updated</small>
+                        <strong id="apiUpdated">--:--:--</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="api-response-card">
+                <div class="api-response-header">
+                    <div>
+                        <span class="api-small-label">SERVER RESPONSE</span>
+                        <h2>Dữ liệu JSON</h2>
+                    </div>
+                    <button id="refreshApi" type="button">↻ Làm mới</button>
+                </div>
+
+                <div class="api-code-window">
+                    <div class="api-code-top">
+                        <div class="api-window-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span>response.json</span>
+                        <span id="responseSize">JSON</span>
+                    </div>
+
+                    <pre id="apiJson">Đang kết nối đến API...</pre>
+                </div>
+
+                <div class="api-response-footer">
+                    <span id="apiMessage">Đang lấy dữ liệu từ máy chủ...</span>
+                    <span>Powered by Express.js</span>
+                </div>
+            </div>
+
+            <div class="api-fields">
+                <h2>Cấu trúc dữ liệu</h2>
+                <p>Các trường thông tin được API cung cấp:</p>
+
+                <div class="api-field-grid">
+                    <div class="api-field">
+                        <code>totalRequests</code>
+                        <span>Tổng số request</span>
+                    </div>
+                    <div class="api-field">
+                        <code>successRequests</code>
+                        <span>Số request HTTP 200</span>
+                    </div>
+                    <div class="api-field">
+                        <code>forbiddenRequests</code>
+                        <span>Số request HTTP 403</span>
+                    </div>
+                    <div class="api-field">
+                        <code>notFoundRequests</code>
+                        <span>Số request HTTP 404</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="api-footer">
+            KHOI ACCESS SYSTEM · DESIGNED BY LÊ NGỌC KHÔI · CDCNTT18B16
+        </footer>
+
+    </main>
+
+    <script>
+        const apiJson = document.getElementById("apiJson");
+        const apiStatus = document.getElementById("apiStatus");
+        const apiUpdated = document.getElementById("apiUpdated");
+        const apiMessage = document.getElementById("apiMessage");
+
+        async function loadApiData() {
+            apiMessage.textContent = "Đang tải dữ liệu...";
+            
+            try {
+                const response = await fetch("/api/stats");
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status);
+                }
+
+                const data = await response.json();
+
+                apiJson.textContent = JSON.stringify(data, null, 4);
+                apiStatus.textContent = response.status + " OK";
+                apiUpdated.textContent = new Date().toLocaleTimeString("vi-VN");
+                apiMessage.textContent = "Kết nối API thành công";
+                document.getElementById("responseSize").textContent =
+                    new Blob([JSON.stringify(data)]).size + " bytes";
+
+            } catch (error) {
+                apiJson.textContent = "Không thể kết nối API.\n" + error.message;
+                apiStatus.textContent = "ERROR";
+                apiMessage.textContent = "Không thể lấy dữ liệu từ máy chủ";
+            }
+        }
+
+        document.getElementById("refreshApi").addEventListener("click", loadApiData);
+
+        document.getElementById("copyApi").addEventListener("click", async () => {
+            const url = window.location.origin + "/api/stats";
+            const button = document.getElementById("copyApi");
+
+            try {
+                await navigator.clipboard.writeText(url);
+                button.textContent = "Đã copy!";
+                setTimeout(() => button.textContent = "Copy URL", 1500);
+            } catch {
+                button.textContent = "Không copy được";
+            }
+        });
+
+        loadApiData();
+        setInterval(loadApiData, 5000);
+    </script>
+
+</body>
+</html>
