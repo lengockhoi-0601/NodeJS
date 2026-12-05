@@ -1,0 +1,14 @@
+<article class="product-card">
+  <a class="product-visual visual-<%= product.color %>" href="/products/<%= product.id %>" aria-label="Xem <%= product.name %>">
+    <span class="product-index">№ <%= product.id.slice(-3) %></span>
+    <img class="product-image" src="<%= product.image %>" alt="<%= product.name %>" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+    <span class="product-image-fallback" aria-hidden="true"><%= product.icon %></span>
+    <span class="visual-ring"></span>
+    <span class="visual-open">VIEW ITEM ↗</span>
+  </a>
+  <div class="product-content">
+    <div class="product-meta"><span><%= product.id %></span><span class="category-label"><%= product.category %></span></div>
+    <h3><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
+    <div class="product-bottom"><strong><%= formatPrice(product.price) %></strong><a class="round-arrow" href="/products/<%= product.id %>" aria-label="Xem chi tiết">↗</a></div>
+  </div>
+</article>

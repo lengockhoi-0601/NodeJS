@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10110f"><meta name="description" content="KHOI TECH — khám phá và tra cứu sản phẩm công nghệ.">
+  <title>KHOI TECH — Khám phá công nghệ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include("partials-header", { active: "home" }) %>
+  <main>
+    <section class="hero-shell"><div class="hero-gridlines"></div><div class="container hero-layout">
+      <div class="hero-copy"><div class="overline"><span class="pulse"></span> THE PERSONAL TECH EDIT / 2026</div>
+        <h1>CÔNG NGHỆ<br>CHO <em>CHẤT RIÊNG.</em></h1>
+        <p class="hero-lead">Khám phá những thiết bị công nghệ nổi bật. Tìm kiếm nhanh, xem thông tin rõ ràng và chọn lựa theo ngân sách của bạn.</p>
+        <form class="hero-search" action="/search" method="GET"><span class="search-glyph">⌕</span><input type="search" name="name" placeholder="Bạn đang tìm kiếm điều gì?" aria-label="Tên sản phẩm"><button type="submit">TÌM KIẾM <b>↗</b></button></form>
+        <div class="hero-footnote"><span>01 — SEARCH BY NAME</span><span>02 — FILTER BY BUDGET</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Minh họa thiết bị công nghệ"><div class="visual-index">K / 001</div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-product-card"><div class="product-card-top"><span>EDITOR'S PICK</span><span class="live-status">● AVAILABLE</span></div><div class="hero-device">⌁</div><div class="device-caption"><div><small>COLLECTION Nº 01</small><strong>Future in your hands.</strong></div><span class="device-arrow">↗</span></div></div><div class="floating-stamp"><span>TECH</span><strong>IS<br>PERSONAL</strong><i>✳</i></div><div class="visual-caption">A CURATED SPACE FOR DIGITAL LIFESTYLE</div></div>
+    </div><div class="hero-bottom-line"><div class="container"><span>INDEPENDENT TECH CATALOG</span><span>SCROLL TO EXPLORE ↓</span></div></div></section>
+
+    <section class="container metrics-strip"><div class="metric"><strong><%= String(totalProducts).padStart(2,'0') %></strong><span>SẢN PHẨM<br>ĐANG CÓ</span></div><div class="metric"><strong><%= String(categories).padStart(2,'0') %></strong><span>DANH MỤC<br>CÔNG NGHỆ</span></div><div class="metric metric-note"><span class="metric-star">✳</span><span>LESS NOISE.<br>MORE GOOD TECH.</span></div><a class="metrics-link" href="/products">XEM TOÀN BỘ SẢN PHẨM <b>↗</b></a></section>
+
+    <section class="container discovery-section"><div class="section-top"><div><div class="section-index">01 / DISCOVER</div><h2>KHÁM PHÁ<br><em>THEO CÁCH CỦA BẠN.</em></h2></div><p>Mọi thứ bạn cần để tìm đúng thiết bị —<br>gói gọn trong một trải nghiệm.</p></div>
+      <div class="discovery-grid">
+        <a class="discovery-card card-browse" href="/products"><div class="card-number">01</div><div class="discovery-icon">▦</div><div class="discovery-content"><span>FULL CATALOG</span><h3>Danh sách<br>sản phẩm</h3><p>Duyệt toàn bộ thiết bị, thông tin và mức giá.</p><b>KHÁM PHÁ NGAY ↗</b></div><div class="card-watermark">K.</div></a>
+        <div class="discovery-card card-search"><div class="card-number">02</div><div class="discovery-icon">⌕</div><div class="discovery-content"><span>FIND YOUR MATCH</span><h3>Tìm theo<br>tên sản phẩm</h3><p>Gõ tên thiết bị bạn muốn tìm.</p><form class="inline-search" action="/search" method="GET"><input name="name" placeholder="Ví dụ: iPhone, laptop..." required><button aria-label="Tìm kiếm">↗</button></form></div></div>
+        <div class="discovery-card card-filter"><div class="card-number">03</div><div class="discovery-icon">⌁</div><div class="discovery-content"><span>SMART BUDGET</span><h3>Lọc theo<br>ngân sách</h3><p>Tìm thiết bị phù hợp với mức giá của bạn.</p><form class="inline-search" action="/filter" method="GET"><input name="maxPrice" type="number" min="0" placeholder="Giá tối đa · VNĐ" required><button aria-label="Lọc giá">↗</button></form></div></div>
+      </div>
+    </section>
+    <section class="closing-band"><div class="container closing-inner"><div><span class="section-index">YOUR NEXT FAVORITE DEVICE</span><h2>SẴN SÀNG<br><em>CHỌN CHẤT RIÊNG?</em></h2></div><a href="/products" class="closing-button">MỞ BỘ SƯU TẬP <span>↗</span></a><div class="closing-orb">✳</div></div></section>
+  </main>
+  <%- include("partials-footer") %>
+</body></html>

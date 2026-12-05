@@ -1,0 +1,18 @@
+DAT 12 ANH SAN PHAM TRONG THU MUC NAY
+
+Ten file bat buoc (dung chu thuong, dung duoi .jpg):
+sp001.jpg - Laptop ASUS Vivobook 15
+sp002.jpg - Laptop Lenovo IdeaPad Slim 3
+sp003.jpg - iPhone 15 128GB
+sp004.jpg - Samsung Galaxy A55
+sp005.jpg - Tai nghe Sony WH-CH520
+sp006.jpg - Chuot Logitech M331
+sp007.jpg - Ban phim co Akko 3068B
+sp008.jpg - Man hinh LG 24MP400
+sp009.jpg - Man hinh Samsung 27 inch
+sp010.jpg - USB Kingston 64GB
+sp011.jpg - SSD Kingston NV2 500GB
+sp012.jpg - Webcam Logitech C920
+
+Neu anh cua ban la PNG/WebP, hay doi duoi trong app.js cho khop (vi du sp001.png).
+Anh duoc phuc vu tu duong dan /images/products/ten-anh.

@@ -1,0 +1,14 @@
+{
+  "name": "bt02-product-lookup",
+  "version": "1.0.0",
+  "description": "Website tra cuu san pham su dung Express Framework",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  }
+}
