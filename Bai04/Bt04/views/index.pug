@@ -1,0 +1,145 @@
+
+extends layout
+
+block content
+    main.device
+
+        //- Thương hiệu thiết bị
+        .brand
+            div
+                h1 KHOI.
+                span.tracking ELECTRONICS
+
+            .model
+                strong GR–04
+                small ACADEMIC COMPUTER
+                .solar(aria-hidden='true')
+
+        //- Màn hình LCD
+        .bezel
+            .screen-label
+                span LIQUID CRYSTAL DISPLAY
+                span#indicator ● ON
+
+            .lcd
+                .screen-label
+                    span AVG · WEIGHTED
+                    span MAX / 10
+
+                #digits.digits(
+                    data-value=result ? result.score.toFixed(2) : '0.00'
+                    aria-label=result ? result.score.toFixed(2) : '0.00'
+                )= result ? result.score.toFixed(2) : '0.00'
+
+                #screen-status= result ? result.rank : 'READY TO CALCULATE'
+
+        //- Công tắc nguồn và âm thanh
+        .switches
+            button#power.switch(
+                type='button'
+                aria-pressed='true'
+            ) POWER · ON
+
+            button#sound.switch(
+                type='button'
+                aria-pressed='false'
+            ) SOUND · OFF
+
+            .vents(aria-hidden='true')
+
+        //- Biểu mẫu nhập dữ liệu
+        form#grade-form(action='/tinh-diem' method='POST')
+
+            fieldset#controls
+
+                legend 01 / STUDENT IDENTIFICATION
+
+                label(for='hoTen') Họ và tên sinh viên
+
+                input#hoTen(
+                    type='text'
+                    name='hoTen'
+                    maxlength='100'
+                    required
+                    value=form.hoTen || ''
+                    placeholder='Lê Ngọc Khôi'
+                )
+
+                p.section 02 / GRADE INPUT MODULE
+
+                //- Các trường nhập điểm
+                each item in [{key:'diemTX',code:'TX',label:'Thường xuyên',weight:20},{key:'diemGK',code:'GK',label:'Giữa kỳ',weight:30},{key:'diemCK',code:'CK',label:'Cuối kỳ',weight:50}]
+
+                    .grade
+
+                        span.key= item.code
+
+                        label(for=item.key)
+                            = item.label
+                            small= 'WEIGHT / ' + item.weight + '%'
+
+                        input(
+                            id=item.key
+                            name=item.key
+                            type='number'
+                            min='0'
+                            max='10'
+                            step='0.01'
+                            required
+                            value=form[item.key] || ''
+                            placeholder='0.00'
+                        )
+
+                //- Các nút chức năng
+                .actions
+
+                    a.button.clear(href='/')
+                        | AC
+                        small XÓA ĐIỂM
+
+                    button.button.calc(type='submit')
+                        | CALC =
+                        small TÍNH ĐIỂM
+
+        //- Phiếu kết quả học tập
+        if result
+
+            section.receipt
+
+                p.receipt-head KHOI ELECTRONICS
+                p.receipt-head ACADEMIC REPORT / GR–04
+
+                .receipt-divider
+
+                h2= result.name
+
+                p.receipt-subtitle BẢNG PHÂN TÍCH ĐIỂM
+
+                each part, i in result.parts
+
+                    .line
+                        span= ['Thường xuyên × 20%', 'Giữa kỳ × 30%', 'Cuối kỳ × 50%'][i]
+                        strong= part.toFixed(3)
+
+                .line.total
+                    span TOTAL
+                    strong= result.score.toFixed(2)
+
+                .classification
+                    span XẾP LOẠI
+                    strong= result.rank
+
+                button#print.switch(type='button')
+                    | IN PHIẾU / PRINT
+
+                p.receipt-head — END OF REPORT —
+
+        //- Chữ ký cá nhân
+        .signature
+            div
+                strong ENGINEERED BY LÊ NGỌC KHÔI
+                small EXPRESS SYSTEM · PUG TECHNOLOGY
+
+            span.monogram LNK
+
+    .serial MODEL GR–04 · SERIAL NO. BT04–2026

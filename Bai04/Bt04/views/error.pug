@@ -1,0 +1,43 @@
+
+extends layout
+
+block content
+    main.device.error-device
+
+        //- Thương hiệu thiết bị
+        .brand
+            div
+                h1 KHOI.
+                span.tracking ELECTRONICS
+
+            .model
+                strong GR–04
+                small SYSTEM DIAGNOSTICS
+
+        //- Màn hình thông báo lỗi
+        .bezel
+            .screen-label
+                span SYSTEM ERROR
+                span.error-indicator ● ERROR
+
+            .lcd.error-lcd
+                h2.error-code= 'ERR ' + status
+
+                p SYSTEM INTERRUPTED
+
+                p.error-message= message
+
+        //- Hướng dẫn xử lý lỗi
+        .error-description
+            p Thiết bị không thể hoàn thành yêu cầu.
+            p Vui lòng kiểm tra dữ liệu và thử lại.
+
+        //- Nút quay lại trang chủ
+        a.button.calc(href='/')
+            | AC / RESET
+            small QUAY LẠI TRANG CHỦ
+
+        //- Chữ ký cá nhân
+        .signature
+            strong ENGINEERED BY LÊ NGỌC KHÔI
+            span.monogram LNK

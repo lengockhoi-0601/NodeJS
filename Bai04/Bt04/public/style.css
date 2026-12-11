@@ -1,0 +1,803 @@
+
+/* ==========================================
+   KHOI ELECTRONICS — GR-04
+   Retro Industrial Design
+   Author: Le Ngoc Khoi
+========================================== */
+
+/* 01. DESIGN SYSTEM */
+
+:root {
+    --ivory: #eee9db;
+    --graphite: #343a33;
+    --lcd: #b9c6a0;
+    --orange: #e58c45;
+    --sand: #d6d0c1;
+    --ink: #30352d;
+    --muted: #77796c;
+}
+
+/* 02. RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 20px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+
+    background-color: #d6d0c1;
+    background-image:
+        radial-gradient(
+            ellipse at top,
+            #f1ecdf,
+            #b8b1a0
+        );
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 03. HEADER */
+
+.top {
+    max-width: 580px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    color: #66675e;
+}
+
+/* 04. VỎ MÁY TÍNH */
+
+.device {
+    max-width: 580px;
+    margin: auto;
+    padding: 32px;
+
+    background: linear-gradient(
+        145deg,
+        #f6f1e4,
+        #ded8c8
+    );
+
+    border: 1px solid #b3ab98;
+    border-radius: 26px;
+
+    box-shadow:
+        inset 2px 2px 3px #ffffff,
+        inset -3px -4px 5px #bdb5a3,
+        0 12px 0 #a49c8b,
+        0 25px 45px #514b4260;
+}
+
+/* 05. THƯƠNG HIỆU */
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -4px;
+    line-height: 1;
+}
+
+.tracking {
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+.model {
+    text-align: right;
+}
+
+.model strong {
+    font-family: monospace;
+    font-size: 27px;
+}
+
+small {
+    display: block;
+    margin-top: 5px;
+
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* Tấm năng lượng mặt trời trang trí */
+
+.solar {
+    width: 110px;
+    height: 27px;
+    margin: 10px 0 0 auto;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #44382f 0 23px,
+        #8c7766 24px 25px
+    );
+
+    border: 3px solid #6d6254;
+    border-radius: 3px;
+
+    box-shadow:
+        inset 0 2px 5px #00000080;
+}
+
+/* 06. KHUNG MÀN HÌNH */
+
+.bezel {
+    margin: 28px 0 16px;
+    padding: 16px;
+
+    background: var(--graphite);
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 3px 6px #111111,
+        0 2px 2px #ffffff80;
+}
+
+.screen-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: #c7cbbd;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#indicator {
+    color: #c4dc8b;
+}
+
+/* 07. MÀN HÌNH LCD */
+
+.lcd {
+    position: relative;
+    margin-top: 10px;
+    padding: 15px;
+
+    color: #29392a;
+    background: var(--lcd);
+
+    border: 3px solid #20291e;
+    border-radius: 5px;
+
+    box-shadow:
+        inset 0 3px 12px #56664a80;
+
+    overflow: hidden;
+}
+
+.lcd::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 3px,
+        #263d2010 4px
+    );
+
+    pointer-events: none;
+}
+
+.lcd .screen-label {
+    color: #43503b;
+}
+
+.digits {
+    min-height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    font-family: monospace;
+    font-size: clamp(36px, 10vw, 76px);
+    font-weight: bold;
+
+    text-align: right;
+}
+
+.digits svg {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+}
+
+#screen-status {
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* 08. CÔNG TẮC NGUỒN VÀ ÂM THANH */
+
+.switches {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.switch {
+    padding: 9px 12px;
+
+    color: var(--graphite);
+    background: #d2ccbd;
+
+    border: 1px solid #aaa18e;
+    border-radius: 5px;
+
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 0 #a49c8b;
+
+    transition:
+        transform 0.08s,
+        box-shadow 0.08s,
+        background 0.2s;
+}
+
+.switch:hover {
+    background: #e1dbcd;
+}
+
+.switch[aria-pressed='true'] {
+    background: #b9c6a0;
+}
+
+/* Khe tản nhiệt trang trí */
+
+.vents {
+    width: 65px;
+    height: 24px;
+    margin-left: auto;
+
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0 6px,
+        #aaa18e 6px 10px
+    );
+
+    border-radius: 5px;
+}
+
+/* 09. BIỂU MẪU NHẬP DỮ LIỆU */
+
+fieldset {
+    min-width: 0;
+    margin: 26px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+legend,
+.section {
+    color: #67695e;
+
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+legend {
+    margin-bottom: 15px;
+}
+
+.section {
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: 650;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    margin: 7px 0;
+    padding: 13px;
+
+    color: var(--ink);
+    background: #f9f6ed;
+
+    border: 1px solid #b4ad9c;
+    border-radius: 6px;
+
+    box-shadow:
+        inset 0 2px 4px #817b6925;
+
+    transition: background 0.2s;
+}
+
+input::placeholder {
+    color: #a3a195;
+}
+
+input:focus {
+    background: #ffffff;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #b55b22;
+    outline-offset: 3px;
+}
+
+/* 10. CÁC CỘT ĐIỂM */
+
+.grade {
+    display: grid;
+    grid-template-columns: 48px 1fr 90px;
+    align-items: center;
+    gap: 12px;
+
+    margin: 12px 0;
+}
+
+.grade label small {
+    color: #79796c;
+}
+
+.key {
+    padding: 13px 0;
+
+    background: #454a42;
+    color: #eee9db;
+
+    border-radius: 5px;
+
+    font-family: monospace;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+
+    box-shadow:
+        0 4px 0 #252b24,
+        inset 0 1px 1px #ffffff25;
+}
+
+.grade input {
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: right;
+}
+
+/* 11. NÚT BẤM VẬT LÝ */
+
+.actions {
+    display: flex;
+    gap: 14px;
+    margin: 26px 0;
+}
+
+.button {
+    display: block;
+    padding: 18px;
+
+    border: 0;
+    border-radius: 8px;
+
+    font-family: monospace;
+    font-size: 24px;
+    font-weight: bold;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.08s,
+        box-shadow 0.08s,
+        filter 0.2s;
+}
+
+.button:hover {
+    filter: brightness(1.08);
+}
+
+.clear {
+    flex: 1;
+    background: #4d534b;
+    color: #ffffff;
+
+    box-shadow:
+        0 6px 0 #252b24,
+        inset 0 1px 1px #ffffff40;
+}
+
+.calc {
+    flex: 2;
+    background: var(--orange);
+    color: #30291f;
+
+    box-shadow:
+        0 6px 0 #8d4728,
+        inset 0 1px 1px #ffffff60;
+}
+
+.button:active,
+.switch:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #75644e;
+}
+
+/* 12. PHIẾU KẾT QUẢ HỌC TẬP */
+
+.receipt {
+    position: relative;
+    margin: 32px 0 24px;
+    padding: 24px;
+
+    background: #fffdf3;
+    color: #353b32;
+
+    font-family: monospace;
+
+    box-shadow: 0 5px 12px #00000010;
+
+    animation: feed 0.65s ease-out;
+}
+
+/* Mép giấy răng cưa */
+
+.receipt::after {
+    content: '';
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf3 50%,
+            transparent 50%
+        ) 0 0 / 14px 14px repeat-x,
+        linear-gradient(
+            225deg,
+            #fffdf3 50%,
+            transparent 50%
+        ) 0 0 / 14px 14px repeat-x;
+}
+
+.receipt-head {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.receipt-divider {
+    margin: 15px 0;
+    border-top: 1px dashed #8e8e82;
+}
+
+.receipt h2 {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.receipt-subtitle {
+    color: #77796c;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 0;
+    font-size: 13px;
+}
+
+.total {
+    margin-top: 12px;
+    padding-top: 18px;
+
+    border-top: 1px dashed #777777;
+
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.classification {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    margin: 15px 0;
+    padding: 12px;
+
+    border: 2px solid #596b4b;
+
+    color: #455b38;
+    font-weight: bold;
+}
+
+.classification strong {
+    text-transform: uppercase;
+}
+
+#print {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* 13. CHỮ KÝ CÁ NHÂN */
+
+.signature {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding-top: 18px;
+
+    border-top: 1px solid #bcb5a5;
+
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    color: #67695e;
+}
+
+.monogram {
+    font-size: 26px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+}
+
+.serial {
+    margin: 28px auto 0;
+
+    text-align: center;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    color: #626357;
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin: 25px auto;
+
+    text-align: center;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    color: #67695e;
+}
+
+/* 14. TRẠNG THÁI TẮT NGUỒN */
+
+.off .lcd {
+    background: #929c83;
+}
+
+.off .digits,
+.off #screen-status {
+    visibility: hidden;
+}
+
+.off #indicator {
+    color: #888d80;
+}
+
+.off fieldset {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.off .receipt {
+    display: none;
+}
+
+/* 15. TRANG THÔNG BÁO LỖI */
+
+.error-indicator {
+    color: #ff9973;
+}
+
+.error-lcd {
+    padding: 20px;
+}
+
+.error-code {
+    margin: 10px 0;
+    font-family: monospace;
+    font-size: 48px;
+}
+
+.error-message {
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+.error-description {
+    margin: 25px 0;
+    color: #68695f;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 16. HIỆU ỨNG IN PHIẾU */
+
+@keyframes feed {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 17. RESPONSIVE MOBILE */
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .device {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .brand h1 {
+        font-size: 38px;
+    }
+
+    .tracking {
+        letter-spacing: 2px;
+    }
+
+    .model strong {
+        font-size: 22px;
+    }
+
+    .grade {
+        grid-template-columns: 36px 1fr 76px;
+        gap: 8px;
+    }
+
+    .grade input {
+        padding: 10px 6px;
+        font-size: 16px;
+    }
+
+    .top {
+        font-size: 8px;
+    }
+
+    .vents {
+        display: none;
+    }
+
+    .receipt {
+        padding: 18px;
+    }
+
+    .signature {
+        font-size: 9px;
+    }
+
+    .button {
+        font-size: 20px;
+    }
+}
+
+/* 18. HỖ TRỢ GIẢM CHUYỂN ĐỘNG */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* 19. CHẾ ĐỘ IN PHIẾU */
+
+@media print {
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .top,
+    footer,
+    .brand,
+    .bezel,
+    .switches,
+    form,
+    .signature,
+    .serial,
+    #print {
+        display: none;
+    }
+
+    .device {
+        max-width: 100%;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: white;
+    }
+
+    .receipt {
+        margin: 0;
+        background: white;
+        box-shadow: none;
+        animation: none;
+    }
+
+    .receipt::after {
+        display: none;
+    }
+}
