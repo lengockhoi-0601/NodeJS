@@ -1,64 +1,161 @@
 
+<div align="center">
+
 # Bài 05. Xây dựng website quản lý thư viện
 
-## 1. Thông tin sinh viên
+<img src="public/assets/logo.svg" width="120" alt="Khoi Ocean Library Logo">
 
-- **Họ và tên:** Lê Ngọc Khôi
-- **MSSV:** CDCNTT18B16
-- **Môn học:** NodeJS
-- **Tên ứng dụng:** KHOI OCEAN LIBRARY
-- **GitHub:** https://github.com/lengockhoi-0601/NodeJS/tree/main/Bai04/Bt05
-- **Website:** https://khoi-library.onrender.com/
+# 🌊 KHOI OCEAN LIBRARY
 
----
+*Không gian tri thức giữa lòng đại dương*
 
-## 2. Giới thiệu đề tài
+![NodeJS](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![EJS](https://img.shields.io/badge/EJS-B4CA65?style=for-the-badge&logo=ejs&logoColor=black)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
-Xây dựng website quản lý thư viện bằng Node.js và Express, áp dụng mô hình MVC (Model - View - Controller) nhằm quản lý thông tin sách một cách khoa học, thuận tiện và hiệu quả.
+[![Website](https://img.shields.io/badge/WEBSITE-KHOI_LIBRARY-0077B6?style=for-the-badge&logo=render&logoColor=white)](https://khoi-library.onrender.com/)
+[![GitHub](https://img.shields.io/badge/SOURCE_CODE-GITHUB-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/lengockhoi-0601/NodeJS/tree/main/Bai04/Bt05)
 
-Website cho phép người dùng xem danh sách sách, xem chi tiết, thêm sách, chỉnh sửa, xóa và tìm kiếm sách trong thư viện.
-
-Ứng dụng được thiết kế với phong cách đại dương mang tên **KHOI OCEAN LIBRARY**, lấy cảm hứng từ vẻ đẹp biển Nha Trang, kết hợp giao diện hiện đại, hình ảnh bìa sách và bố cục trực quan.
+**Lê Ngọc Khôi | CDCNTT18B16**
 
 ---
 
-## 3. Công nghệ sử dụng
+<img src="images/14-website-online.png" width="100%" alt="Khoi Ocean Library">
 
-| Công nghệ | Mục đích sử dụng |
-|---|---|
-| Node.js | Xây dựng môi trường chạy JavaScript phía server |
-| Express.js | Xây dựng web server và xử lý định tuyến |
-| EJS | Template Engine hiển thị dữ liệu động |
-| HTML5 | Xây dựng cấu trúc giao diện |
-| CSS3 | Thiết kế giao diện và Responsive |
-| JavaScript | Xử lý tương tác phía client |
-| JSON | Lưu trữ dữ liệu sách |
-| Nodemon | Tự động khởi động lại server khi thay đổi code |
-| Font Awesome | Hiển thị biểu tượng |
-| Google Fonts | Thiết kế kiểu chữ |
+*Website quản lý thư viện — Phong cách đại dương*
+
+</div>
+
+---
+
+## 📑 Mục lục
+
+- [01. Thông tin sinh viên](#01-thông-tin-sinh-viên)
+- [02. Giới thiệu đề tài](#02-giới-thiệu-đề-tài)
+- [03. Công nghệ sử dụng](#03-công-nghệ-sử-dụng)
+- [04. Cấu trúc dự án](#04-cấu-trúc-dự-án)
+- [05. Kiến trúc MVC](#05-kiến-trúc-mvc)
+- [06. Dữ liệu sách](#06-dữ-liệu-sách)
+- [07. Chức năng ứng dụng](#07-chức-năng-ứng-dụng)
+- [08. Quá trình xây dựng](#08-quá-trình-xây-dựng)
+- [09. Kết quả kiểm thử](#09-kết-quả-kiểm-thử)
+- [10. Validation và Middleware](#10-validation-và-middleware)
+- [11. Triển khai website](#11-triển-khai-website)
+- [12. Phản hồi và cải tiến sản phẩm](#12-phản-hồi-và-cải-tiến-sản-phẩm)
+- [13. Hướng dẫn cài đặt](#13-hướng-dẫn-cài-đặt)
+- [14. Hạn chế và hướng phát triển](#14-hạn-chế-và-hướng-phát-triển)
+- [15. Kết luận](#15-kết-luận)
+
+---
+
+## 01. Thông tin sinh viên
+
+| Thông tin | Nội dung |
+| :--- | :--- |
+| 👤 Họ và tên | **Lê Ngọc Khôi** |
+| 🎓 Mã số sinh viên | **CDCNTT18B16** |
+| 📚 Môn học | NodeJS |
+| 📝 Bài tập | Bài 05. Xây dựng website quản lý thư viện |
+| 🌊 Tên ứng dụng | KHOI OCEAN LIBRARY |
+| 💻 Mã nguồn | [GitHub Repository](https://github.com/lengockhoi-0601/NodeJS/tree/main/Bai04/Bt05) |
+| 🌐 Website | [khoi-library.onrender.com](https://khoi-library.onrender.com/) |
+
+---
+
+## 02. Giới thiệu đề tài
+
+> **KHOI OCEAN LIBRARY — Không gian tri thức giữa lòng đại dương.**
+
+KHOI OCEAN LIBRARY là website quản lý thư viện được xây dựng bằng Node.js, Express.js và EJS theo mô hình MVC (Model - View - Controller).
+
+Ứng dụng hỗ trợ quản lý thông tin sách thông qua các chức năng hiển thị danh sách, xem chi tiết, thêm, sửa, xóa và tìm kiếm sách.
+
+Giao diện được lấy cảm hứng từ vẻ đẹp biển Nha Trang, kết hợp phong cách thiết kế hiện đại, hình ảnh bìa sách, màu sắc đại dương và chế độ giao diện sáng tối nhằm mang đến trải nghiệm trực quan cho người dùng.
+
+### Mục tiêu đề tài
+
+- Áp dụng kiến thức Node.js và Express.js vào thực tế.
+- Xây dựng ứng dụng theo mô hình MVC.
+- Thực hiện đầy đủ các chức năng CRUD.
+- Sử dụng Template Engine để hiển thị dữ liệu động.
+- Kiểm tra tính hợp lệ của dữ liệu đầu vào.
+- Xây dựng Middleware ghi log và xử lý lỗi.
+- Triển khai ứng dụng trên nền tảng hosting miễn phí.
+- Cải thiện sản phẩm và trải nghiệm người dùng.
+
+### Tổng quan thư viện
+
+<div align="center">
+
+| 📚 Đầu sách | 🗂️ Thể loại | 📖 Số lượng sách |
+| :---: | :---: | :---: |
+| **10** | **5** | **50** |
+
+*Thống kê dữ liệu ban đầu của thư viện.*
+
+</div>
+
+---
+
+## 03. Công nghệ sử dụng
+
+### Backend
+
+| Công nghệ | Vai trò |
+| :--- | :--- |
+| ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white) | Môi trường thực thi JavaScript phía server |
+| ![Express](https://img.shields.io/badge/Express.js-000000?logo=express&logoColor=white) | Xây dựng server, Routes và Middleware |
+| ![JSON](https://img.shields.io/badge/JSON-292929?logo=json&logoColor=white) | Lưu trữ dữ liệu sách |
+| ![Nodemon](https://img.shields.io/badge/Nodemon-76D04B?logo=nodemon&logoColor=white) | Tự động khởi động lại server |
+
+### Frontend
+
+| Công nghệ | Vai trò |
+| :--- | :--- |
+| ![EJS](https://img.shields.io/badge/EJS-B4CA65?logo=ejs&logoColor=black) | Template Engine |
+| ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) | Xây dựng cấu trúc giao diện |
+| ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white) | Thiết kế giao diện và Responsive |
+| ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) | Xử lý tương tác người dùng |
+| Font Awesome | Hệ thống biểu tượng |
+| Google Fonts | Kiểu chữ Be Vietnam Pro và Playfair Display |
+| LocalStorage | Lưu tùy chọn giao diện và sách yêu thích |
+
+### Công cụ phát triển và triển khai
+
+| Công cụ | Vai trò |
+| :--- | :--- |
+| Visual Studio Code | Soạn thảo mã nguồn |
 | GitHub | Quản lý và lưu trữ mã nguồn |
 | Render | Triển khai website trực tuyến |
 
 ---
 
-## 4. Cấu trúc thư mục dự án
+## 04. Cấu trúc dự án
 
 ```text
-Bt05/
-├── controllers/
+📁 Bt05
+│
+├── 📁 controllers
 │   └── bookController.js
-├── data/
+│
+├── 📁 data
 │   └── books.json
-├── images/
-│   └── Các ảnh minh chứng
-├── middleware/
+│
+├── 📁 images
+│   └── 14 ảnh minh chứng
+│
+├── 📁 middleware
 │   ├── logger.js
 │   └── errorHandler.js
-├── models/
+│
+├── 📁 models
 │   └── bookModel.js
-├── public/
-│   ├── assets/
-│   │   ├── books/
+│
+├── 📁 public
+│   ├── 📁 assets
+│   │   ├── 📁 books
 │   │   │   ├── S001.jpg
 │   │   │   ├── S002.jpg
 │   │   │   ├── S003.jpg
@@ -74,10 +171,12 @@ Bt05/
 │   │   └── ocean-night.jpg
 │   ├── style.css
 │   └── script.js
-├── routes/
+│
+├── 📁 routes
 │   └── bookRoutes.js
-├── views/
-│   ├── partials/
+│
+├── 📁 views
+│   ├── 📁 partials
 │   │   ├── header.ejs
 │   │   ├── sidebar.ejs
 │   │   └── footer.ejs
@@ -86,6 +185,7 @@ Bt05/
 │   ├── add.ejs
 │   ├── edit.ejs
 │   └── error.ejs
+│
 ├── .gitignore
 ├── app.js
 ├── package.json
@@ -93,100 +193,114 @@ Bt05/
 └── README.md
 ```
 
+### Vai trò các thành phần
+
+| Thành phần | Chức năng |
+| :--- | :--- |
+| `models/` | Quản lý và thao tác dữ liệu |
+| `views/` | Xây dựng giao diện người dùng |
+| `controllers/` | Xử lý nghiệp vụ |
+| `routes/` | Định tuyến yêu cầu HTTP |
+| `middleware/` | Ghi log và xử lý lỗi |
+| `data/` | Lưu trữ dữ liệu JSON |
+| `public/` | Chứa CSS, JavaScript và hình ảnh |
+| `images/` | Lưu ảnh minh chứng bài tập |
+| `app.js` | Khởi tạo và cấu hình ứng dụng |
+
 ---
 
-## 5. Mô hình MVC
+## 05. Kiến trúc MVC
 
-Ứng dụng được xây dựng theo mô hình MVC nhằm phân chia trách nhiệm giữa các thành phần, giúp mã nguồn dễ quản lý, bảo trì và mở rộng.
+Ứng dụng áp dụng mô hình MVC nhằm phân chia rõ ràng trách nhiệm giữa các thành phần, giúp mã nguồn dễ quản lý, bảo trì và mở rộng.
 
-### 5.1. Model
+### Sơ đồ hoạt động
 
-File `models/bookModel.js` đảm nhiệm:
+```mermaid
+flowchart TD
+    A[Người dùng / Browser] --> B[Express Server]
+    B --> C[Logger Middleware]
+    C --> D[Routes]
+    D --> E[Controller]
+    E --> F[Model]
+    F <--> G[(books.json)]
+    F --> E
+    E --> H[View - EJS]
+    H --> A
+    E --> I[Error Handling Middleware]
+    I --> J[Error View]
+    J --> A
 
-- Đọc dữ liệu từ file `books.json`.
-- Lấy danh sách sách.
-- Tìm sách theo mã sách.
-- Thêm sách mới.
-- Cập nhật thông tin sách.
-- Xóa sách.
-- Tìm kiếm sách.
-- Ghi dữ liệu vào file JSON.
-
-### 5.2. View
-
-Thư mục `views` sử dụng EJS để xây dựng giao diện:
-
-- `index.ejs`: Hiển thị danh sách sách.
-- `detail.ejs`: Hiển thị thông tin chi tiết sách.
-- `add.ejs`: Biểu mẫu thêm sách.
-- `edit.ejs`: Biểu mẫu chỉnh sửa sách.
-- `error.ejs`: Hiển thị trang lỗi.
-- `partials/`: Chứa các thành phần giao diện dùng chung.
-
-### 5.3. Controller
-
-File `controllers/bookController.js` đảm nhiệm:
-
-- Tiếp nhận yêu cầu từ người dùng.
-- Xử lý nghiệp vụ quản lý sách.
-- Kiểm tra dữ liệu đầu vào.
-- Gọi Model để thao tác dữ liệu.
-- Truyền dữ liệu đến View.
-- Sắp xếp danh sách theo mã sách.
-- Xử lý các trường hợp không tìm thấy sách.
-
-### 5.4. Routes
-
-File `routes/bookRoutes.js` định nghĩa các đường dẫn của ứng dụng.
-
-| Method | Đường dẫn | Chức năng |
-|---|---|---|
-| GET | `/` | Chuyển hướng đến danh sách sách |
-| GET | `/books` | Hiển thị danh sách sách |
-| GET | `/books?keyword=...` | Tìm kiếm sách |
-| GET | `/books/add` | Hiển thị biểu mẫu thêm sách |
-| POST | `/books/add` | Xử lý thêm sách |
-| GET | `/books/:id` | Xem chi tiết sách |
-| GET | `/books/edit/:id` | Hiển thị biểu mẫu chỉnh sửa |
-| POST | `/books/edit/:id` | Cập nhật thông tin sách |
-| POST | `/books/delete/:id` | Xóa sách |
-
-### 5.5. Luồng xử lý
-
-```text
-Người dùng
-    ↓
-Routes
-    ↓
-Controller
-    ↓
-Model ↔ books.json
-    ↓
-Controller
-    ↓
-View (EJS)
-    ↓
-Trình duyệt
+    style B fill:#0077B6,color:#fff
+    style D fill:#0096C7,color:#fff
+    style E fill:#023E8A,color:#fff
+    style F fill:#0077B6,color:#fff
+    style G fill:#CAF0F8,color:#023E8A
+    style H fill:#0096C7,color:#fff
 ```
 
+### Model
+
+**File:** `models/bookModel.js`
+
+- Đọc và ghi dữ liệu JSON.
+- Lấy danh sách sách.
+- Tìm sách theo mã.
+- Thêm, sửa và xóa sách.
+- Tìm kiếm sách theo từ khóa.
+
+### View
+
+**Thư mục:** `views/`
+
+- Hiển thị dữ liệu động bằng EJS.
+- Xây dựng trang danh sách và chi tiết sách.
+- Xây dựng biểu mẫu thêm và chỉnh sửa.
+- Hiển thị thông báo và trang lỗi.
+
+### Controller
+
+**File:** `controllers/bookController.js`
+
+- Tiếp nhận và xử lý yêu cầu.
+- Kiểm tra dữ liệu đầu vào.
+- Gọi Model để thao tác dữ liệu.
+- Sắp xếp sách theo mã tăng dần.
+- Truyền dữ liệu đến View.
+
+### Routes
+
+**File:** `routes/bookRoutes.js`
+
+| Method | Endpoint | Chức năng |
+| :---: | :--- | :--- |
+| `GET` | `/` | Chuyển hướng đến danh sách sách |
+| `GET` | `/books` | Hiển thị danh sách |
+| `GET` | `/books?keyword=...` | Tìm kiếm sách |
+| `GET` | `/books/:id` | Xem chi tiết |
+| `GET` | `/books/add` | Biểu mẫu thêm sách |
+| `POST` | `/books/add` | Thêm sách mới |
+| `GET` | `/books/edit/:id` | Biểu mẫu chỉnh sửa |
+| `POST` | `/books/edit/:id` | Cập nhật sách |
+| `POST` | `/books/delete/:id` | Xóa sách |
+
 ---
 
-## 6. Dữ liệu quản lý sách
+## 06. Dữ liệu sách
 
-Dữ liệu được lưu trữ trong file `data/books.json`.
+Dữ liệu được lưu trữ tại file `data/books.json`.
 
-Mỗi quyển sách bao gồm các thuộc tính:
+### Cấu trúc dữ liệu
 
-| Thuộc tính | Ý nghĩa |
-|---|---|
-| id | Mã sách |
-| title | Tên sách |
-| author | Tác giả |
-| category | Thể loại |
-| year | Năm xuất bản |
-| quantity | Số lượng |
+| Thuộc tính | Kiểu dữ liệu | Ý nghĩa |
+| :--- | :---: | :--- |
+| `id` | String | Mã sách |
+| `title` | String | Tên sách |
+| `author` | String | Tác giả |
+| `category` | String | Thể loại |
+| `year` | Number | Năm xuất bản |
+| `quantity` | Number | Số lượng |
 
-Ví dụ dữ liệu một quyển sách:
+### Dữ liệu mẫu
 
 ```json
 {
@@ -199,10 +313,10 @@ Ví dụ dữ liệu một quyển sách:
 }
 ```
 
-### Danh sách dữ liệu ban đầu
+### Danh sách 10 quyển sách ban đầu
 
-| Mã sách | Tên sách | Tác giả | Thể loại | Năm xuất bản | Số lượng |
-|---|---|---|---|---|---:|
+| Mã sách | Tên sách | Tác giả | Thể loại | Năm | SL |
+| :---: | :--- | :--- | :--- | :---: | :---: |
 | S001 | Ông già và biển cả | Ernest Hemingway | Văn học | 1952 | 5 |
 | S002 | Hai vạn dặm dưới biển | Jules Verne | Phiêu lưu | 1870 | 8 |
 | S003 | Đảo giấu vàng | Robert Louis Stevenson | Phiêu lưu | 1883 | 4 |
@@ -214,51 +328,71 @@ Ví dụ dữ liệu một quyển sách:
 | S009 | Clean Code | Robert C. Martin | Công nghệ | 2008 | 6 |
 | S010 | Eloquent JavaScript | Marijn Haverbeke | Công nghệ | 2011 | 2 |
 
-Thống kê dữ liệu ban đầu:
+<details>
+<summary><b>📚 Bộ sưu tập ảnh bìa sách</b></summary>
 
-- Tổng số đầu sách: 10.
-- Tổng số thể loại: 5.
-- Tổng số lượng sách: 50.
+<br>
 
----
+<div align="center">
 
-## 7. Các chức năng của website
+| S001 | S002 | S003 | S004 | S005 |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="public/assets/books/S001.jpg" width="100"> | <img src="public/assets/books/S002.jpg" width="100"> | <img src="public/assets/books/S003.jpg" width="100"> | <img src="public/assets/books/S004.jpg" width="100"> | <img src="public/assets/books/S005.jpg" width="100"> |
+| Ông già và biển cả | Hai vạn dặm dưới biển | Đảo giấu vàng | Mắt biếc | Cho tôi xin một vé đi tuổi thơ |
 
-### 7.1. Chức năng chính
+| S006 | S007 | S008 | S009 | S010 |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="public/assets/books/S006.jpg" width="100"> | <img src="public/assets/books/S007.jpg" width="100"> | <img src="public/assets/books/S008.jpg" width="100"> | <img src="public/assets/books/S009.jpg" width="100"> | <img src="public/assets/books/S010.jpg" width="100"> |
+| Nhà giả kim | Đắc nhân tâm | Atomic Habits | Clean Code | Eloquent JavaScript |
 
-- Hiển thị danh sách sách.
-- Xem thông tin chi tiết từng quyển sách.
-- Thêm sách mới.
-- Chỉnh sửa thông tin sách.
-- Xóa sách.
-- Tìm kiếm theo mã sách, tên sách, tác giả và thể loại.
-- Kiểm tra tính hợp lệ của dữ liệu.
-- Ghi nhật ký truy cập bằng Middleware Logger.
-- Xử lý lỗi bằng Error Handling Middleware.
+</div>
 
-### 7.2. Chức năng mở rộng
-
-- Hiển thị ảnh bìa sách.
-- Thống kê tổng số đầu sách, thể loại và số lượng sách.
-- Tìm kiếm tiếng Việt có dấu và không dấu.
-- Lọc sách theo thể loại.
-- Sắp xếp sách theo tên, năm xuất bản và số lượng.
-- Sắp xếp mặc định theo mã sách tăng dần.
-- Chuyển đổi giao diện sáng và tối.
-- Chuyển đổi chế độ hiển thị lưới và danh sách.
-- Hiển thị 5 quyển sách mỗi hàng trên màn hình lớn.
-- Đánh dấu sách yêu thích.
-- Lưu tùy chọn giao diện và sách yêu thích bằng LocalStorage.
-- Hộp thoại xác nhận trước khi xóa sách.
-- Thông báo khi thêm, sửa hoặc xóa sách thành công.
-- Responsive trên nhiều kích thước màn hình.
-- Hiển thị bìa mặc định khi không có ảnh bìa sách.
+</details>
 
 ---
 
-## 8. Quá trình xây dựng và chạy ứng dụng
+## 07. Chức năng ứng dụng
 
-### 8.1. Khởi tạo dự án
+### Chức năng chính
+
+| STT | Chức năng | Trạng thái |
+| :---: | :--- | :---: |
+| 01 | Hiển thị danh sách sách | ✅ |
+| 02 | Xem chi tiết sách | ✅ |
+| 03 | Thêm sách mới | ✅ |
+| 04 | Chỉnh sửa thông tin sách | ✅ |
+| 05 | Xóa sách | ✅ |
+| 06 | Tìm kiếm sách | ✅ |
+| 07 | Kiểm tra dữ liệu đầu vào | ✅ |
+| 08 | Middleware Logger | ✅ |
+| 09 | Error Handling Middleware | ✅ |
+| 10 | Triển khai website trực tuyến | ✅ |
+
+### Chức năng mở rộng
+
+| Tính năng | Mô tả |
+| :--- | :--- |
+| 🌊 Ocean Design | Giao diện lấy cảm hứng từ biển Nha Trang |
+| 📚 Book Cover | Hiển thị ảnh bìa sách thật |
+| ☀️ Light Mode | Giao diện đại dương ban ngày |
+| 🌙 Dark Mode | Giao diện đại dương ban đêm |
+| 📊 Dashboard | Thống kê dữ liệu thư viện |
+| 🔍 Smart Search | Tìm kiếm tiếng Việt có dấu và không dấu |
+| 🗂️ Category Filter | Lọc sách theo thể loại |
+| 🔃 Sorting | Sắp xếp theo tên, năm và số lượng |
+| ❤️ Favorites | Đánh dấu sách yêu thích |
+| 🔲 Grid View | Hiển thị sách dạng lưới |
+| 📋 List View | Hiển thị sách dạng danh sách |
+| 📱 Responsive | Tương thích nhiều kích thước màn hình |
+| 💬 Notification | Thông báo kết quả thao tác |
+| 🛡️ Confirmation | Xác nhận trước khi xóa sách |
+| 💾 LocalStorage | Lưu tùy chọn giao diện và yêu thích |
+
+---
+
+## 08. Quá trình xây dựng
+
+### 8.1. Khởi tạo dự án Node.js
 
 Tạo thư mục dự án:
 
@@ -267,25 +401,20 @@ mkdir Bt05
 cd Bt05
 ```
 
-Khởi tạo Node.js:
+Khởi tạo dự án:
 
 ```bash
 npm init -y
 ```
 
-Cài đặt Express và EJS:
+Cài đặt các thư viện:
 
 ```bash
 npm install express ejs
-```
-
-Cài đặt Nodemon:
-
-```bash
 npm install --save-dev nodemon
 ```
 
-Cấu hình các lệnh chạy ứng dụng:
+Cấu hình scripts:
 
 ```bash
 npm pkg set scripts.start="node app.js"
@@ -300,70 +429,86 @@ node_modules/
 *.log
 ```
 
-**Hình 1. Khởi tạo dự án và cài đặt các thư viện**
+<div align="center">
 
-![Khởi tạo dự án](images/01-khoi-tao-du-an.png)
+<img src="images/01-khoi-tao-du-an.png" width="95%">
 
-### 8.2. Xây dựng cấu trúc MVC và chạy server
+*Hình 01. Khởi tạo dự án và cài đặt thư viện.*
 
-Tạo các thư mục Model, View, Controller, Routes, Middleware và các thành phần cần thiết.
+</div>
 
-Chạy ứng dụng trong môi trường phát triển:
+### 8.2. Xây dựng cấu trúc MVC và khởi động server
+
+Tạo các thư mục Model, View, Controller, Routes, Middleware và cấu hình Express Server.
+
+Chạy ứng dụng:
 
 ```bash
 npm run dev
 ```
 
-Hoặc chạy bằng lệnh:
+Hoặc:
 
 ```bash
 npm start
 ```
 
-Truy cập website tại:
+Truy cập địa chỉ:
 
+```text
 http://localhost:3000/
+```
 
-**Hình 2. Cấu trúc dự án và khởi động server**
+<div align="center">
 
-![Chạy server](images/02-chay-server.png)
+<img src="images/02-chay-server.png" width="95%">
+
+*Hình 02. Cấu trúc MVC và khởi động server.*
+
+</div>
 
 ---
 
-## 9. Kết quả xây dựng và kiểm thử chức năng
+## 09. Kết quả kiểm thử
 
 ### 9.1. Hiển thị danh sách sách
 
-Trang chủ hiển thị danh sách 10 quyển sách ban đầu, bao gồm ảnh bìa, mã sách, tên sách, tác giả, thể loại, năm xuất bản và số lượng.
+Trang chủ hiển thị danh sách 10 quyển sách, ảnh bìa, mã sách, tên sách, tác giả, thể loại, năm xuất bản và số lượng.
 
-Người dùng có thể lựa chọn các chức năng xem chi tiết, chỉnh sửa hoặc xóa sách.
+Danh sách được sắp xếp theo mã sách tăng dần và hiển thị 5 quyển sách trên mỗi hàng đối với màn hình lớn.
 
-**Hình 3. Giao diện danh sách sách**
+<div align="center">
 
-![Danh sách sách](images/03-danh-sach-sach.png)
+<img src="images/03-danh-sach-sach.png" width="100%">
+
+*Hình 03. Giao diện danh sách sách.*
+
+</div>
 
 ### 9.2. Xem chi tiết sách
 
-Người dùng lựa chọn một quyển sách để xem đầy đủ thông tin.
+Người dùng có thể lựa chọn một quyển sách để xem đầy đủ thông tin và ảnh bìa.
 
-Ví dụ:
+**Đường dẫn kiểm thử:**
 
+```text
 http://localhost:3000/books/S001
+```
 
-**Hình 4. Giao diện chi tiết sách**
+<div align="center">
 
-![Chi tiết sách](images/04-chi-tiet-sach.png)
+<img src="images/04-chi-tiet-sach.png" width="100%">
 
-### 9.3. Thêm sách mới
+*Hình 04. Giao diện chi tiết sách.*
 
-Truy cập:
+</div>
 
-http://localhost:3000/books/add
+### 9.3. Thêm sách mới — Create
 
-Nhập dữ liệu sách thử nghiệm:
+Truy cập trang thêm sách và nhập thông tin sách thử nghiệm.
 
 | Thuộc tính | Giá trị |
-|---|---|
+| :--- | :--- |
 | Mã sách | S011 |
 | Tên sách | Hoàng tử bé |
 | Tác giả | Antoine de Saint-Exupéry |
@@ -371,105 +516,125 @@ Nhập dữ liệu sách thử nghiệm:
 | Năm xuất bản | 1943 |
 | Số lượng | 5 |
 
-Sau khi thêm thành công, dữ liệu được lưu vào file JSON và hiển thị trong danh sách sách.
+**Kết quả:** Sách mới được thêm vào danh sách và lưu trong file JSON.
 
-**Hình 5. Kết quả thêm sách thành công**
+<div align="center">
 
-![Thêm sách](images/05-them-sach.png)
+<img src="images/05-them-sach.png" width="100%">
 
-### 9.4. Chỉnh sửa thông tin sách
+*Hình 05. Kết quả thêm sách thành công.*
 
-Truy cập:
+</div>
 
-http://localhost:3000/books/edit/S011
+### 9.4. Chỉnh sửa sách — Update
 
-Thay đổi số lượng sách Hoàng tử bé từ 5 thành 10.
+Thực hiện chỉnh sửa sách thử nghiệm S011.
 
-Sau khi lưu, thông tin sách được cập nhật trong hệ thống.
+| Nội dung | Trước khi sửa | Sau khi sửa |
+| :--- | :---: | :---: |
+| Số lượng | 5 | 10 |
 
-**Hình 6. Kết quả chỉnh sửa sách**
+**Kết quả:** Thông tin sách được cập nhật thành công.
 
-![Chỉnh sửa sách](images/06-chinh-sua-sach.png)
+<div align="center">
 
-### 9.5. Xóa sách
+<img src="images/06-chinh-sua-sach.png" width="100%">
 
-Lựa chọn sách cần xóa và xác nhận trong hộp thoại.
+*Hình 06. Kết quả chỉnh sửa sách thành công.*
 
-Sau khi xóa thành công, sách không còn xuất hiện trong danh sách và dữ liệu được cập nhật trong file JSON.
+</div>
 
-Sách thử nghiệm S011 được xóa sau khi hoàn thành kiểm thử để giữ lại 10 quyển sách ban đầu.
+### 9.5. Xóa sách — Delete
 
-**Hình 7. Kết quả xóa sách**
+Lựa chọn sách S011 và xác nhận xóa thông qua hộp thoại xác nhận.
 
-![Xóa sách](images/07-xoa-sach.png)
+**Kết quả:** Sách thử nghiệm được xóa khỏi danh sách, giữ lại 10 quyển sách ban đầu.
 
-### 9.6. Tìm kiếm sách
+<div align="center">
 
-Người dùng nhập từ khóa vào ô tìm kiếm.
+<img src="images/07-xoa-sach.png" width="100%">
 
-Hệ thống hỗ trợ tìm kiếm theo:
+*Hình 07. Kết quả xóa sách thành công.*
 
-- Mã sách.
-- Tên sách.
-- Tác giả.
-- Thể loại.
+</div>
 
-Ngoài ra, ứng dụng hỗ trợ tìm kiếm tiếng Việt không dấu nhằm nâng cao trải nghiệm người dùng.
+### 9.6. Tìm kiếm sách — Search
 
-Ví dụ: nhập từ khóa `mat biec` để tìm sách Mắt biếc.
+Ứng dụng hỗ trợ tìm kiếm theo mã sách, tên sách, tác giả và thể loại.
 
-**Hình 8. Kết quả tìm kiếm sách**
+Ngoài ra, hệ thống hỗ trợ tìm kiếm tiếng Việt không dấu.
 
-![Tìm kiếm sách](images/08-tim-kiem-sach.png)
+Ví dụ:
 
----
+```text
+mat biec
+```
 
-## 10. Kiểm tra dữ liệu đầu vào (Validation)
+**Kết quả:** Hiển thị quyển sách Mắt biếc phù hợp với từ khóa tìm kiếm.
 
-Ứng dụng thực hiện kiểm tra dữ liệu phía server trước khi thêm hoặc cập nhật thông tin sách.
+<div align="center">
 
-Các điều kiện kiểm tra:
+<img src="images/08-tim-kiem-sach.png" width="100%">
 
-- Không được bỏ trống thông tin bắt buộc.
-- Mã sách không được trùng lặp.
-- Mã sách chỉ chứa chữ cái, chữ số và dấu gạch ngang.
-- Năm xuất bản phải là số nguyên hợp lệ.
-- Năm xuất bản phải lớn hơn 0 và không vượt quá năm hiện tại.
-- Số lượng sách phải là số nguyên không âm.
+*Hình 08. Kết quả tìm kiếm sách.*
 
-Khi dữ liệu không hợp lệ, hệ thống hiển thị thông báo lỗi và không thực hiện lưu dữ liệu.
-
-Kiểm thử bằng cách thêm sách có mã `S001` đã tồn tại trong thư viện.
-
-**Hình 9. Kiểm tra dữ liệu đầu vào**
-
-![Validation](images/09-validation.png)
+</div>
 
 ---
 
-## 11. Xây dựng Middleware
+## 10. Validation và Middleware
 
-### 11.1. Error Handling Middleware
+### 10.1. Kiểm tra dữ liệu đầu vào
 
-File `middleware/errorHandler.js` được sử dụng để xử lý lỗi tập trung.
+Ứng dụng thực hiện Validation phía server trước khi thêm hoặc cập nhật sách.
 
-Khi người dùng truy cập đường dẫn hoặc mã sách không tồn tại, ứng dụng trả về mã trạng thái HTTP phù hợp và hiển thị trang thông báo lỗi.
+| Điều kiện kiểm tra | Yêu cầu |
+| :--- | :--- |
+| Thông tin bắt buộc | Không được bỏ trống |
+| Mã sách | Không được trùng lặp |
+| Định dạng mã sách | Chữ cái, chữ số và dấu gạch ngang |
+| Năm xuất bản | Số nguyên dương, không vượt quá năm hiện tại |
+| Số lượng | Số nguyên không âm |
 
-Kiểm thử bằng đường dẫn:
+**Trường hợp kiểm thử:** Thêm sách có mã S001 đã tồn tại.
 
+**Kết quả:** Hệ thống từ chối lưu dữ liệu và hiển thị thông báo lỗi.
+
+<div align="center">
+
+<img src="images/09-validation.png" width="100%">
+
+*Hình 09. Kiểm tra dữ liệu đầu vào.*
+
+</div>
+
+### 10.2. Error Handling Middleware
+
+**File:** `middleware/errorHandler.js`
+
+Middleware xử lý lỗi tập trung và hiển thị trang lỗi tương ứng với mã trạng thái HTTP.
+
+Đường dẫn kiểm thử:
+
+```text
 http://localhost:3000/books/S999
+```
 
-Kết quả: hệ thống hiển thị trang lỗi 404 do không tìm thấy sách.
+**Kết quả:** Hệ thống trả về lỗi 404 vì không tìm thấy sách.
 
-**Hình 10. Giao diện xử lý lỗi 404**
+<div align="center">
 
-![Trang lỗi 404](images/10-trang-loi-404.png)
+<img src="images/10-trang-loi-404.png" width="100%">
 
-### 11.2. Logger Middleware
+*Hình 10. Giao diện xử lý lỗi 404.*
 
-File `middleware/logger.js` được sử dụng để ghi nhận các yêu cầu HTTP gửi đến server.
+</div>
 
-Thông tin ghi nhận bao gồm:
+### 10.3. Logger Middleware
+
+**File:** `middleware/logger.js`
+
+Middleware ghi nhận thông tin của các yêu cầu HTTP gửi đến server, bao gồm:
 
 - Ngày và giờ truy cập.
 - Phương thức HTTP.
@@ -477,208 +642,249 @@ Thông tin ghi nhận bao gồm:
 - Mã trạng thái HTTP.
 - Thời gian xử lý yêu cầu.
 
-Middleware giúp theo dõi hoạt động của website, hỗ trợ kiểm thử và phát hiện lỗi trong quá trình phát triển.
+<div align="center">
 
-**Hình 11. Kết quả hoạt động của Middleware Logger**
+<img src="images/11-logger.png" width="100%">
 
-![Middleware Logger](images/11-logger.png)
+*Hình 11. Kết quả hoạt động của Middleware Logger.*
+
+</div>
+
+### Tổng hợp kết quả kiểm thử
+
+| STT | Trường hợp kiểm thử | Kết quả mong đợi | Trạng thái |
+| :---: | :--- | :--- | :---: |
+| 01 | Hiển thị danh sách | Hiển thị 10 quyển sách ban đầu | PASS |
+| 02 | Xem chi tiết S001 | Hiển thị đúng thông tin | PASS |
+| 03 | Thêm sách S011 | Thêm sách thành công | PASS |
+| 04 | Chỉnh sửa S011 | Cập nhật số lượng | PASS |
+| 05 | Xóa sách S011 | Xóa khỏi danh sách | PASS |
+| 06 | Tìm kiếm sách | Hiển thị kết quả phù hợp | PASS |
+| 07 | Thêm mã sách trùng | Hiển thị lỗi Validation | PASS |
+| 08 | Truy cập sách S999 | Hiển thị trang lỗi 404 | PASS |
+| 09 | Gửi yêu cầu HTTP | Ghi log trên Terminal | PASS |
 
 ---
 
-## 12. Triển khai website lên Render
+## 11. Triển khai website
 
-Sau khi hoàn thành xây dựng và kiểm thử trên localhost, mã nguồn được đưa lên GitHub và triển khai website bằng dịch vụ Render.
+### 11.1. Đưa mã nguồn lên GitHub
 
-### 12.1. Đưa mã nguồn lên GitHub
+Mã nguồn được lưu trữ tại:
 
-Repository:
+**Repository:** [lengockhoi-0601/NodeJS](https://github.com/lengockhoi-0601/NodeJS)
 
-https://github.com/lengockhoi-0601/NodeJS
-
-Thư mục bài tập:
+**Thư mục bài tập:**
 
 ```text
 NodeJS/Bai04/Bt05
 ```
 
-Nội dung commit:
+**Nội dung commit:**
 
 ```text
 Add Bt05 - Library Management Website
 ```
 
-### 12.2. Cấu hình Web Service trên Render
+### 11.2. Cấu hình Render Web Service
 
-Truy cập:
+Truy cập [Render Dashboard](https://dashboard.render.com/) và tạo Web Service kết nối với repository NodeJS.
 
-https://dashboard.render.com/
-
-Tạo Web Service và kết nối với repository NodeJS trên GitHub.
-
-Thông tin cấu hình:
-
-| Thuộc tính | Giá trị |
-|---|---|
-| Name | khoi-library |
+| Thuộc tính | Cấu hình |
+| :--- | :--- |
+| Name | `khoi-library` |
 | Language | Node |
-| Branch | main |
-| Root Directory | Bai04/Bt05 |
-| Build Command | npm install |
-| Start Command | npm start |
+| Branch | `main` |
+| Root Directory | `Bai04/Bt05` |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
 | Instance Type | Free |
 
-**Hình 12. Cấu hình triển khai website trên Render**
+<div align="center">
 
-![Cấu hình Render](images/12-cau-hinh-render.png)
+<img src="images/12-cau-hinh-render.png" width="100%">
 
-### 12.3. Deploy website
+*Hình 12. Cấu hình Web Service trên Render.*
 
-Sau khi hoàn thành cấu hình, lựa chọn Deploy Web Service.
+</div>
 
-Render tiến hành tải mã nguồn, cài đặt thư viện và khởi động ứng dụng.
+### 11.3. Triển khai ứng dụng
 
-**Hình 13. Kết quả triển khai thành công trên Render**
+Sau khi hoàn thành cấu hình, tiến hành Deploy Web Service.
 
-![Deploy thành công](images/13-deploy-thanh-cong.png)
+Render tự động tải mã nguồn từ GitHub, cài đặt thư viện và khởi động ứng dụng.
 
-### 12.4. Kết quả website trực tuyến
+<div align="center">
 
-Website được triển khai tại địa chỉ:
+<img src="images/13-deploy-thanh-cong.png" width="100%">
+
+*Hình 13. Kết quả triển khai thành công.*
+
+</div>
+
+### 11.4. Website trực tuyến
+
+<div align="center">
+
+[![Live Website](https://img.shields.io/badge/TRUY_CẬP_WEBSITE-KHOI_OCEAN_LIBRARY-0077B6?style=for-the-badge&logo=render&logoColor=white)](https://khoi-library.onrender.com/)
 
 **https://khoi-library.onrender.com/**
 
-Người dùng có thể truy cập website thông qua Internet mà không cần cài đặt môi trường Node.js trên máy tính cá nhân.
+<img src="images/14-website-online.png" width="100%">
 
-**Hình 14. Giao diện website sau khi triển khai**
+*Hình 14. Giao diện website sau khi triển khai trực tuyến.*
 
-![Website trực tuyến](images/14-website-online.png)
+</div>
+
+> [!NOTE]
+> Website sử dụng Render Free nên có thể cần thời gian khởi động ở lần truy cập đầu tiên sau một khoảng thời gian không hoạt động.
 
 ---
 
-## 13. Chia sẻ ứng dụng cho bạn học kiểm thử, ghi nhận phản hồi và cải tiến sản phẩm
+## 12. Phản hồi và cải tiến sản phẩm
 
-Đường dẫn ứng dụng dùng để chia sẻ và kiểm thử:
+### Chia sẻ ứng dụng cho bạn học kiểm thử
 
-https://khoi-library.onrender.com/
+Đường dẫn ứng dụng:
 
-### 13.1. Nội dung phản hồi
+**https://khoi-library.onrender.com/**
 
-Các nội dung góp ý dự kiến dành cho ba bạn học kiểm thử và xác nhận:
+Đối tượng kiểm thử dự kiến gồm 3 bạn học: Kiệt, Tiến và Danh.
 
-| STT | Bạn học | Nội dung phản hồi dự kiến |
-|---|---|---|
-| 1 | Kiệt | Giao diện đẹp nhưng cần bổ sung ảnh bìa để dễ nhận diện từng quyển sách. |
-| 2 | Tiến | Bố cục danh sách sách chưa tận dụng tốt chiều rộng màn hình, nên hiển thị nhiều sách hơn trên mỗi hàng. |
-| 3 | Danh | Sách được thêm lại xuất hiện ở cuối danh sách, nên sắp xếp theo thứ tự mã sách để thuận tiện quản lý. |
+Nội dung kiểm thử tập trung vào giao diện, bố cục hiển thị và trải nghiệm quản lý sách.
 
-### 13.2. Nội dung cải tiến sản phẩm
+### 12.1. Nội dung phản hồi dự kiến
 
-| STT | Nội dung cải tiến | Kết quả |
-|---|---|---|
-| 1 | Bổ sung ảnh bìa thật cho từng quyển sách tại trang danh sách và trang chi tiết. | Giao diện trực quan, sinh động và dễ nhận diện sách hơn. |
-| 2 | Điều chỉnh bố cục hiển thị 5 quyển sách trên mỗi hàng đối với màn hình lớn. | Tận dụng tốt không gian hiển thị, bố cục cân đối hơn. |
-| 3 | Sắp xếp danh sách sách theo mã sách tăng dần. | Danh sách được trình bày đúng thứ tự, thuận tiện theo dõi và quản lý. |
+| STT | Bạn học | Nội dung góp ý dự kiến |
+| :---: | :---: | :--- |
+| 01 | **Kiệt** | Giao diện đẹp nhưng nên bổ sung ảnh bìa sách để dễ nhận diện từng quyển sách. |
+| 02 | **Tiến** | Bố cục danh sách sách chưa tận dụng tốt chiều rộng màn hình. Nên hiển thị nhiều sách hơn trên mỗi hàng. |
+| 03 | **Danh** | Sách được thêm lại xuất hiện ở cuối danh sách. Nên sắp xếp sách theo thứ tự mã để thuận tiện quản lý. |
 
-### 13.3. Kết quả cải tiến
+### 12.2. Nội dung cải tiến
 
-Sau quá trình cải tiến, website đạt được những kết quả sau:
+| Hạng mục | Trước cải tiến | Sau cải tiến |
+| :--- | :--- | :--- |
+| Ảnh bìa sách | Sử dụng bìa thiết kế mặc định | Bổ sung ảnh bìa thật tại trang danh sách và chi tiết |
+| Bố cục hiển thị | 4 quyển sách mỗi hàng trên màn hình lớn | 5 quyển sách mỗi hàng trên màn hình lớn |
+| Thứ tự sách | Theo thứ tự lưu trữ trong JSON | Sắp xếp theo mã sách tăng dần |
 
-- Giao diện hiện đại và trực quan hơn.
-- Bố cục danh sách sách khoa học, cân đối.
-- Thông tin sách được trình bày rõ ràng.
-- Thuận tiện trong quá trình tìm kiếm và quản lý sách.
+### 12.3. Kết quả cải tiến
+
+- Giao diện trực quan và sinh động hơn.
+- Bố cục hiển thị cân đối, khoa học.
+- Dễ dàng nhận diện và quản lý từng quyển sách.
+- Danh sách được sắp xếp theo thứ tự hợp lý.
 - Nâng cao trải nghiệm người dùng.
 
-Các nội dung cải tiến đã được thực hiện trong quá trình phát triển ứng dụng. Phản hồi của từng bạn học cần được xác nhận sau khi kiểm thử thực tế.
+Các cải tiến trên đã được thực hiện trong quá trình phát triển. Nội dung phản hồi dự kiến cần được các bạn học xác nhận sau khi kiểm thử thực tế.
 
 ---
 
-## 14. Hướng dẫn cài đặt và sử dụng
+## 13. Hướng dẫn cài đặt
 
-### Bước 1. Clone repository
+### Yêu cầu môi trường
+
+- Node.js
+- npm
+- Git
+- Trình duyệt web
+
+### Bước 1 — Clone repository
 
 ```bash
 git clone https://github.com/lengockhoi-0601/NodeJS.git
 ```
 
-### Bước 2. Di chuyển đến thư mục dự án
+### Bước 2 — Di chuyển đến thư mục bài tập
 
 ```bash
 cd NodeJS/Bai04/Bt05
 ```
 
-### Bước 3. Cài đặt thư viện
+### Bước 3 — Cài đặt thư viện
 
 ```bash
 npm install
 ```
 
-### Bước 4. Khởi động ứng dụng
+### Bước 4 — Khởi động ứng dụng
 
 ```bash
 npm start
 ```
 
-Hoặc sử dụng chế độ phát triển:
+Hoặc chạy trong môi trường phát triển:
 
 ```bash
 npm run dev
 ```
 
-### Bước 5. Truy cập website
+### Bước 5 — Truy cập ứng dụng
 
-http://localhost:3000/
-
-Hoặc sử dụng website đã triển khai:
-
-https://khoi-library.onrender.com/
+| Môi trường | Đường dẫn |
+| :--- | :--- |
+| Localhost | http://localhost:3000/ |
+| Production | https://khoi-library.onrender.com/ |
 
 ---
 
-## 15. Hạn chế và hướng phát triển
+## 14. Hạn chế và hướng phát triển
 
-### Hạn chế
+### Hạn chế hiện tại
 
-- Dữ liệu hiện tại được lưu trữ bằng file JSON.
+- Dữ liệu được lưu trữ bằng file JSON.
 - Chưa tích hợp cơ sở dữ liệu chuyên dụng.
-- Chưa có chức năng đăng nhập và phân quyền người dùng.
-- Dữ liệu thay đổi trên Render Free có thể không được lưu giữ sau khi dịch vụ khởi động lại hoặc triển khai lại.
-- Website có thể cần thời gian khởi động khi dịch vụ miễn phí không hoạt động trong một khoảng thời gian.
+- Chưa có hệ thống đăng nhập và phân quyền.
+- Chưa hỗ trợ tải ảnh bìa trực tiếp.
+- Dữ liệu thay đổi trên Render Free có thể bị mất khi dịch vụ khởi động lại hoặc redeploy.
 
 ### Hướng phát triển
 
-- Tích hợp MongoDB hoặc MySQL.
-- Xây dựng chức năng đăng nhập và phân quyền.
-- Bổ sung chức năng quản lý mượn và trả sách.
-- Quản lý độc giả và lịch sử mượn sách.
-- Hỗ trợ tải ảnh bìa sách trực tiếp.
-- Bổ sung báo cáo và thống kê thư viện.
+- [ ] Tích hợp MongoDB hoặc MySQL.
+- [ ] Xây dựng hệ thống đăng nhập và phân quyền.
+- [ ] Quản lý độc giả.
+- [ ] Quản lý mượn và trả sách.
+- [ ] Theo dõi lịch sử mượn sách.
+- [ ] Hỗ trợ tải ảnh bìa trực tiếp.
+- [ ] Xây dựng báo cáo và thống kê nâng cao.
 
 ---
 
-## 16. Kết luận
+## 15. Kết luận
 
-Qua quá trình thực hiện Bài 05, sinh viên đã xây dựng website quản lý thư viện bằng Node.js, Express và EJS theo mô hình MVC.
+Qua quá trình thực hiện Bài 05, sinh viên đã xây dựng website quản lý thư viện bằng Node.js, Express.js và EJS theo mô hình MVC.
 
-Ứng dụng đáp ứng các chức năng quản lý sách cơ bản, bao gồm hiển thị danh sách, xem chi tiết, thêm, sửa, xóa, tìm kiếm, kiểm tra dữ liệu đầu vào và xử lý lỗi bằng Middleware.
+Ứng dụng đáp ứng các chức năng quản lý sách cơ bản, bao gồm hiển thị danh sách, xem chi tiết, thêm, sửa, xóa, tìm kiếm, Validation và Middleware.
 
-Bên cạnh các chức năng chính, website còn được mở rộng với giao diện sáng tối, ảnh bìa sách, bộ lọc, sắp xếp, danh sách yêu thích và thiết kế Responsive nhằm nâng cao trải nghiệm người dùng.
+Bên cạnh đó, ứng dụng được mở rộng với ảnh bìa sách, giao diện sáng tối, bộ lọc, sắp xếp, sách yêu thích và thiết kế Responsive.
 
-Ứng dụng đã được đưa lên GitHub và triển khai trực tuyến thông qua Render.
+Website đã được đưa lên GitHub và triển khai trực tuyến thông qua Render.
 
-Thông qua bài tập, sinh viên củng cố kiến thức về Node.js, Express, mô hình MVC, Template Engine, Middleware, Validation, quản lý mã nguồn và triển khai ứng dụng web.
-
----
-
-## 17. Thông tin tác giả
-
-- **Họ và tên:** Lê Ngọc Khôi
-- **MSSV:** CDCNTT18B16
-- **GitHub:** https://github.com/lengockhoi-0601
-- **Website:** https://khoi-library.onrender.com/
+Thông qua bài tập, sinh viên củng cố kiến thức về xây dựng ứng dụng web, mô hình MVC, xử lý dữ liệu, thiết kế giao diện, kiểm thử và triển khai sản phẩm.
 
 ---
 
-**KHOI OCEAN LIBRARY**
+<div align="center">
 
-*Developed by Lê Ngọc Khôi — CDCNTT18B16*
+<img src="public/assets/logo.svg" width="85">
+
+## 🌊 KHOI OCEAN LIBRARY
+
+*Every book is a new horizon.*
+
+**Developed by Lê Ngọc Khôi**
+
+**CDCNTT18B16**
+
+[![GitHub](https://img.shields.io/badge/GitHub-lengockhoi--0601-181717?style=for-the-badge&logo=github)](https://github.com/lengockhoi-0601)
+
+[![Website](https://img.shields.io/badge/Website-Khoi_Library-0077B6?style=for-the-badge&logo=render&logoColor=white)](https://khoi-library.onrender.com/)
+
+---
+
+**© 2026 Lê Ngọc Khôi — NodeJS Project**
+
+*Thank you for visiting my project!*
+
+</div>
