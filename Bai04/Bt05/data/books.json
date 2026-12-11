@@ -1,0 +1,82 @@
+[
+    {
+        "id": "S002",
+        "title": "Hai vạn dặm dưới biển",
+        "author": "Jules Verne",
+        "category": "Phiêu lưu",
+        "year": 1870,
+        "quantity": 8
+    },
+    {
+        "id": "S003",
+        "title": "Đảo giấu vàng",
+        "author": "Robert Louis Stevenson",
+        "category": "Phiêu lưu",
+        "year": 1883,
+        "quantity": 4
+    },
+    {
+        "id": "S004",
+        "title": "Mắt biếc",
+        "author": "Nguyễn Nhật Ánh",
+        "category": "Văn học",
+        "year": 1990,
+        "quantity": 6
+    },
+    {
+        "id": "S005",
+        "title": "Cho tôi xin một vé đi tuổi thơ",
+        "author": "Nguyễn Nhật Ánh",
+        "category": "Văn học",
+        "year": 2008,
+        "quantity": 7
+    },
+    {
+        "id": "S006",
+        "title": "Nhà giả kim",
+        "author": "Paulo Coelho",
+        "category": "Tiểu thuyết",
+        "year": 1988,
+        "quantity": 3
+    },
+    {
+        "id": "S007",
+        "title": "Đắc nhân tâm",
+        "author": "Dale Carnegie",
+        "category": "Kỹ năng sống",
+        "year": 1936,
+        "quantity": 5
+    },
+    {
+        "id": "S008",
+        "title": "Atomic Habits",
+        "author": "James Clear",
+        "category": "Kỹ năng sống",
+        "year": 2018,
+        "quantity": 4
+    },
+    {
+        "id": "S009",
+        "title": "Clean Code",
+        "author": "Robert C. Martin",
+        "category": "Công nghệ",
+        "year": 2008,
+        "quantity": 6
+    },
+    {
+        "id": "S010",
+        "title": "Eloquent JavaScript",
+        "author": "Marijn Haverbeke",
+        "category": "Công nghệ",
+        "year": 2011,
+        "quantity": 2
+    },
+    {
+        "id": "S001",
+        "title": "Ông già và biển cả",
+        "author": "Ernest Hemingway",
+        "category": "Văn học",
+        "year": 1952,
+        "quantity": 5
+    }
+]

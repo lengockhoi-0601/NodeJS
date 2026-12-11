@@ -1,0 +1,347 @@
+
+<%- include('partials/header', {
+    pageTitle: 'Chỉnh sửa sách',
+    activePage: 'books'
+}) %>
+
+<section class="form-section container">
+
+    <div class="breadcrumb">
+
+        <a href="/books">
+            <i class="fa-solid fa-house"></i>
+            Trang chủ
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <a href="/books/<%= oldId %>">
+            Chi tiết sách
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span>Chỉnh sửa</span>
+
+    </div>
+
+    <a href="/books#collection" class="back-link">
+
+        <i class="fa-solid fa-arrow-left"></i>
+        Quay lại bộ sưu tập
+
+    </a>
+
+    <div class="form-layout">
+
+        <!-- LEFT PANEL -->
+
+        <aside class="form-visual edit-visual">
+
+            <img src="/assets/logo.svg"
+                 alt="Ocean Library"
+                 class="form-logo">
+
+            <span class="form-visual-eyebrow">
+                THE SIGNATURE EDITION
+            </span>
+
+            <div class="form-visual-icon">
+                <i class="fa-regular fa-pen-to-square"></i>
+            </div>
+
+            <h2>
+                Làm mới tri thức,
+                <br>
+                <em>viết tiếp hành trình.</em>
+            </h2>
+
+            <p>
+                Cập nhật thông tin để bộ sưu tập
+                luôn chính xác và hoàn thiện.
+            </p>
+
+            <div class="editing-book">
+
+                <span>ĐANG CHỈNH SỬA</span>
+
+                <strong><%= book.title %></strong>
+
+                <p>
+                    <%= oldId %> · <%= book.author %>
+                </p>
+
+            </div>
+
+            <div class="form-visual-divider"></div>
+
+            <span class="form-visual-signature">
+                KHOI OCEAN / 0601
+            </span>
+
+            <div class="form-visual-wave">
+
+                <svg viewBox="0 0 400 100"
+                     preserveAspectRatio="none"
+                     aria-hidden="true">
+
+                    <path d="M0 40 Q100 0 200 40
+                             T400 30 V100 H0Z"
+                          fill="rgba(255,255,255,0.08)">
+                    </path>
+
+                    <path d="M0 65 Q100 25 200 65
+                             T400 55"
+                          fill="none"
+                          stroke="rgba(255,255,255,0.3)">
+                    </path>
+
+                </svg>
+
+            </div>
+
+        </aside>
+
+        <!-- FORM PANEL -->
+
+        <div class="form-card">
+
+            <span class="section-eyebrow">
+                05 / REFINE THE COLLECTION
+            </span>
+
+            <h1>Chỉnh sửa sách<span>.</span></h1>
+
+            <p class="form-description">
+                Cập nhật thông tin sách trong thư viện.
+            </p>
+
+            <% if (errors && errors.length > 0) { %>
+
+                <div class="validation-errors" role="alert">
+
+                    <strong>
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        Vui lòng kiểm tra thông tin
+                    </strong>
+
+                    <ul>
+                        <% errors.forEach(error => { %>
+                            <li><%= error %></li>
+                        <% }) %>
+                    </ul>
+
+                </div>
+
+            <% } %>
+
+            <form action="/books/edit/<%= oldId %>"
+                  method="POST"
+                  class="book-form">
+
+                <div class="form-grid">
+
+                    <!-- BOOK ID -->
+
+                    <div class="form-group">
+
+                        <label for="id">
+                            Mã sách <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-barcode"></i>
+
+                            <input
+                                type="text"
+                                id="id"
+                                name="id"
+                                value="<%= book.id %>"
+                                required
+                            >
+
+                        </div>
+
+                        <small>
+                            Mã sách không được trùng lặp.
+                        </small>
+
+                    </div>
+
+                    <!-- CATEGORY -->
+
+                    <div class="form-group">
+
+                        <label for="category">
+                            Thể loại <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                            <input
+                                type="text"
+                                id="category"
+                                name="category"
+                                list="categoryOptions"
+                                value="<%= book.category %>"
+                                required
+                            >
+
+                        </div>
+
+                        <datalist id="categoryOptions">
+                            <option value="Văn học">
+                            <option value="Phiêu lưu">
+                            <option value="Tiểu thuyết">
+                            <option value="Kỹ năng sống">
+                            <option value="Công nghệ">
+                        </datalist>
+
+                    </div>
+
+                    <!-- BOOK TITLE -->
+
+                    <div class="form-group full-width">
+
+                        <label for="title">
+                            Tên sách <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                            <input
+                                type="text"
+                                id="title"
+                                name="title"
+                                value="<%= book.title %>"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- AUTHOR -->
+
+                    <div class="form-group full-width">
+
+                        <label for="author">
+                            Tác giả <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-feather-pointed"></i>
+
+                            <input
+                                type="text"
+                                id="author"
+                                name="author"
+                                value="<%= book.author %>"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- YEAR -->
+
+                    <div class="form-group">
+
+                        <label for="year">
+                            Năm xuất bản <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-calendar"></i>
+
+                            <input
+                                type="number"
+                                id="year"
+                                name="year"
+                                min="1"
+                                max="<%= new Date().getFullYear() %>"
+                                step="1"
+                                value="<%= book.year %>"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- QUANTITY -->
+
+                    <div class="form-group">
+
+                        <label for="quantity">
+                            Số lượng <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-book-bookmark"></i>
+
+                            <input
+                                type="number"
+                                id="quantity"
+                                name="quantity"
+                                min="0"
+                                step="1"
+                                value="<%= book.quantity %>"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <p>
+                        Thông tin mới sẽ thay thế thông tin
+                        hiện tại sau khi bạn lưu thay đổi.
+                    </p>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a href="/books/<%= oldId %>"
+                       class="btn btn-outline">
+
+                        <i class="fa-solid fa-xmark"></i>
+                        Hủy bỏ
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Lưu thay đổi
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,636 @@
+
+<%- include('partials/header', {
+    pageTitle: 'Trang chủ',
+    activePage: 'books'
+}) %>
+
+<!-- HERO BANNER -->
+
+<section class="hero">
+
+    <div class="hero-background"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <div class="hero-eyebrow">
+            <span class="eyebrow-line"></span>
+            THE SIGNATURE EDITION / 0601
+        </div>
+
+        <h1>
+            Đại dương tri thức,
+            <br>
+            <em>từng trang khám phá.</em>
+        </h1>
+
+        <p class="hero-description">
+            Một nơi để đọc, để mơ và để khám phá.
+            <br>
+            Chào mừng bạn đến với thư viện bên biển.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="#collection" class="btn btn-primary">
+                Khám phá bộ sưu tập
+                <i class="fa-solid fa-arrow-down"></i>
+            </a>
+
+            <a href="/books/add" class="btn btn-glass">
+                <i class="fa-solid fa-plus"></i>
+                Thêm sách mới
+            </a>
+
+        </div>
+
+        <div class="hero-location">
+            <i class="fa-solid fa-location-dot"></i>
+            NHA TRANG, VIETNAM
+        </div>
+
+    </div>
+
+    <div class="hero-edition">
+        <img src="/assets/logo.svg" alt="Ocean Logo">
+        <span>EST. 0601</span>
+        <span>COASTAL LIBRARY</span>
+    </div>
+
+    <div class="hero-wave">
+
+        <svg viewBox="0 0 1440 120"
+             preserveAspectRatio="none"
+             aria-hidden="true">
+
+            <path class="wave-back"
+                  d="M0,50 C240,120 480,0 720,50
+                     C960,100 1200,0 1440,50
+                     L1440,120 L0,120 Z">
+            </path>
+
+            <path class="wave-front"
+                  d="M0,80 C240,20 480,120 720,70
+                     C960,20 1200,120 1440,60
+                     L1440,120 L0,120 Z">
+            </path>
+
+        </svg>
+
+    </div>
+
+</section>
+
+<!-- STATISTICS -->
+
+<section class="statistics container">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-book-open"></i>
+        </div>
+
+        <div class="stat-content">
+            <span>TỔNG ĐẦU SÁCH</span>
+            <h2><%= stats.totalBooks %></h2>
+            <p>Những chân trời tri thức</p>
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-layer-group"></i>
+        </div>
+
+        <div class="stat-content">
+            <span>THỂ LOẠI</span>
+            <h2><%= stats.totalCategories %></h2>
+            <p>Đa dạng bộ sưu tập</p>
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-book-bookmark"></i>
+        </div>
+
+        <div class="stat-content">
+            <span>TỔNG SỐ LƯỢNG</span>
+            <h2><%= stats.totalQuantity %></h2>
+            <p>Sẵn sàng để khám phá</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TOAST NOTIFICATION -->
+
+<% if (['added', 'updated', 'deleted'].includes(message)) { %>
+
+    <div class="toast" id="toast" role="status">
+
+        <div class="toast-icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <div class="toast-content">
+
+            <strong>Thành công!</strong>
+
+            <% if (message === 'added') { %>
+
+                <p>Đã thêm sách vào thư viện.</p>
+
+            <% } else if (message === 'updated') { %>
+
+                <p>Đã cập nhật thông tin sách.</p>
+
+            <% } else { %>
+
+                <p>Đã xóa sách khỏi thư viện.</p>
+
+            <% } %>
+
+        </div>
+
+        <button type="button"
+                id="closeToast"
+                class="toast-close"
+                aria-label="Đóng thông báo">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+<% } %>
+
+<!-- BOOK COLLECTION -->
+
+<section class="collection-section container" id="collection">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-eyebrow">
+                01 / THE COASTAL COLLECTION
+            </span>
+
+            <h2>Hải trình tri thức<span>.</span></h2>
+
+            <p>
+                Mỗi cuốn sách là một chân trời mới.
+            </p>
+
+        </div>
+
+        <a href="/books/add" class="btn btn-primary">
+
+            <i class="fa-solid fa-plus"></i>
+            Thêm sách mới
+
+        </a>
+
+    </div>
+
+    <!-- SEARCH AND SORT -->
+
+    <div class="collection-toolbar">
+
+        <form action="/books"
+              method="GET"
+              class="search-form">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    name="keyword"
+                    id="searchInput"
+                    value="<%= keyword %>"
+                    placeholder="Tìm tên sách, tác giả, mã sách..."
+                    aria-label="Tìm kiếm sách"
+                >
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Tìm kiếm
+            </button>
+
+            <% if (keyword) { %>
+
+                <a href="/books#collection"
+                   class="btn btn-outline"
+                   title="Xóa tìm kiếm"
+                   aria-label="Xóa tìm kiếm">
+
+                    <i class="fa-solid fa-rotate-right"></i>
+
+                </a>
+
+            <% } %>
+
+        </form>
+
+        <div class="toolbar-actions">
+
+            <select id="sortBooks"
+                    class="sort-select"
+                    aria-label="Sắp xếp sách">
+
+                <option value="default">Mặc định</option>
+                <option value="title">Tên A - Z</option>
+                <option value="year">Năm mới nhất</option>
+                <option value="quantity">Số lượng nhiều nhất</option>
+
+            </select>
+
+            <div class="view-switch">
+
+                <button type="button"
+                        id="gridView"
+                        class="view-button active"
+                        aria-label="Dạng lưới">
+
+                    <i class="fa-solid fa-table-cells-large"></i>
+
+                </button>
+
+                <button type="button"
+                        id="listView"
+                        class="view-button"
+                        aria-label="Dạng danh sách">
+
+                    <i class="fa-solid fa-list"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CATEGORY FILTER -->
+
+    <div class="category-filters">
+
+        <button type="button"
+                class="filter-button active"
+                data-category="all">
+
+            <i class="fa-solid fa-border-all"></i>
+            Tất cả
+
+        </button>
+
+        <% const categories = [...new Set(
+            books.map(book => book.category)
+        )]; %>
+
+        <% categories.forEach(category => { %>
+
+            <button type="button"
+                    class="filter-button"
+                    data-category="<%= category %>">
+
+                <%= category %>
+
+            </button>
+
+        <% }) %>
+
+    </div>
+
+    <!-- COLLECTION INFORMATION -->
+
+    <div class="collection-info">
+
+        <span id="resultCount">
+            Hiển thị <%= books.length %> đầu sách
+        </span>
+
+        <span class="collection-edition">
+            OCEAN LIBRARY / 0601
+        </span>
+
+    </div>
+
+    <!-- BOOK GRID -->
+
+    <div class="book-grid" id="bookGrid">
+
+        <% books.forEach((book, index) => { %>
+
+            <article
+                class="book-card"
+                data-id="<%= book.id %>"
+                data-title="<%= book.title %>"
+                data-author="<%= book.author %>"
+                data-category="<%= book.category %>"
+                data-year="<%= book.year %>"
+                data-quantity="<%= book.quantity %>"
+                data-index="<%= index %>"
+            >
+
+                <!-- BOOK COVER -->
+
+                <div class="book-cover cover-<%= index % 10 + 1 %>">
+
+                    <!-- DEFAULT COVER -->
+
+                    <span class="cover-edition">
+                        OCEAN EDITION
+                    </span>
+
+                    <div class="cover-decoration"></div>
+
+                    <div class="cover-content">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                        <h3><%= book.title %></h3>
+
+                        <div class="cover-line"></div>
+
+                        <p><%= book.author %></p>
+
+                    </div>
+
+                    <div class="cover-bottom">
+
+                        <span>0601</span>
+
+                        <i class="fa-solid fa-water"></i>
+
+                    </div>
+
+                    <!-- REAL BOOK COVER IMAGE -->
+
+                    <img
+                        class="book-cover-image"
+                        src="/assets/books/<%= encodeURIComponent(book.id) %>.jpg"
+                        alt="Bìa sách <%= book.title %>"
+                        loading="lazy"
+                        decoding="async"
+                        onerror="this.hidden = true;"
+                    >
+
+                    <!-- FAVORITE BUTTON -->
+
+                    <button type="button"
+                            class="favorite-button"
+                            data-id="<%= book.id %>"
+                            aria-label="Yêu thích sách"
+                            aria-pressed="false">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+                <!-- BOOK INFORMATION -->
+
+                <div class="book-information">
+
+                    <div class="book-meta">
+
+                        <span class="book-code">
+                            <%= book.id %>
+                        </span>
+
+                        <span class="category-tag">
+                            <%= book.category %>
+                        </span>
+
+                    </div>
+
+                    <!-- BOOK TITLE -->
+
+                    <a href="/books/<%= book.id %>"
+                       class="book-title">
+
+                        <%= book.title %>
+
+                    </a>
+
+                    <!-- AUTHOR -->
+
+                    <p class="book-author">
+
+                        <%= book.author %>
+
+                    </p>
+
+                    <!-- YEAR AND QUANTITY -->
+
+                    <div class="book-details">
+
+                        <span>
+
+                            <i class="fa-regular fa-calendar"></i>
+
+                            <%= book.year %>
+
+                        </span>
+
+                        <span class="book-stock
+                            <%= book.quantity > 0
+                                ? 'available'
+                                : 'unavailable' %>">
+
+                            <span class="status-dot"></span>
+
+                            <% if (book.quantity > 0) { %>
+
+                                Còn <%= book.quantity %> bản
+
+                            <% } else { %>
+
+                                Hết sách
+
+                            <% } %>
+
+                        </span>
+
+                    </div>
+
+                    <!-- BOOK ACTIONS -->
+
+                    <div class="book-actions">
+
+                        <!-- VIEW BOOK -->
+
+                        <a href="/books/<%= book.id %>"
+                           class="action-button action-view"
+                           title="Xem chi tiết">
+
+                            <i class="fa-regular fa-eye"></i>
+                            Xem
+
+                        </a>
+
+                        <!-- EDIT BOOK -->
+
+                        <a href="/books/edit/<%= book.id %>"
+                           class="action-button action-edit"
+                           title="Chỉnh sửa">
+
+                            <i class="fa-regular fa-pen-to-square"></i>
+                            Sửa
+
+                        </a>
+
+                        <!-- DELETE BOOK -->
+
+                        <button
+                            type="button"
+                            class="action-button action-delete"
+                            data-delete-id="<%= book.id %>"
+                            data-delete-title="<%= book.title %>"
+                            title="Xóa sách">
+
+                            <i class="fa-regular fa-trash-can"></i>
+                            Xóa
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        <% }) %>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+
+    <div class="empty-state"
+         id="emptyState"
+         <%= books.length > 0 ? 'hidden' : '' %>>
+
+        <i class="fa-solid fa-book-open"></i>
+
+        <h3>Không tìm thấy sách</h3>
+
+        <p>Hãy thử một từ khóa hoặc thể loại khác.</p>
+
+        <a href="/books#collection"
+           class="btn btn-primary">
+
+            Xem tất cả sách
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- QUOTE SECTION -->
+
+<section class="quote-section container">
+
+    <div class="quote-card">
+
+        <i class="fa-solid fa-quote-left quote-icon"></i>
+
+        <span class="section-eyebrow">
+            02 / THE OCEAN JOURNAL
+        </span>
+
+        <blockquote>
+
+            Một cuốn sách mở ra,
+            <br>
+            một chân trời hiện hữu.
+
+        </blockquote>
+
+        <div class="quote-line"></div>
+
+        <span class="quote-signature">
+            KHOI OCEAN / 0601
+        </span>
+
+        <i class="fa-solid fa-water quote-wave"></i>
+
+    </div>
+
+</section>
+
+<!-- DELETE CONFIRMATION MODAL -->
+
+<div class="modal-overlay"
+     id="deleteModal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="deleteModalTitle"
+     hidden>
+
+    <div class="modal-card">
+
+        <div class="modal-icon">
+
+            <i class="fa-regular fa-trash-can"></i>
+
+        </div>
+
+        <span class="section-eyebrow">
+            OCEAN LIBRARY
+        </span>
+
+        <h2 id="deleteModalTitle">
+            Xác nhận xóa sách
+        </h2>
+
+        <p>Bạn có chắc chắn muốn xóa cuốn sách:</p>
+
+        <strong id="deleteBookTitle"></strong>
+
+        <p class="modal-warning">
+            Hành động này không thể hoàn tác.
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    id="cancelDelete"
+                    class="btn btn-outline">
+
+                Hủy bỏ
+
+            </button>
+
+            <form id="deleteForm" method="POST">
+
+                <button type="submit"
+                        class="btn btn-danger">
+
+                    <i class="fa-regular fa-trash-can"></i>
+                    Xóa sách
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>

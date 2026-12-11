@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 120 120">
+
+    <rect width="120" height="120"
+          rx="60" fill="#102B39"/>
+
+    <circle cx="60" cy="60" r="55"
+            fill="none"
+            stroke="#A8CBC4"
+            stroke-width="1"/>
+
+    <circle cx="60" cy="60" r="49"
+            fill="none"
+            stroke="#A8CBC4"
+            stroke-width=".4"/>
+
+    <!-- Chu K -->
+    <path d="M30 30 V75
+             M30 53 L63 30
+             M30 53 L66 75"
+          fill="none"
+          stroke="#F5E6D3"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <!-- Quyen sach -->
+    <path d="M71 39
+             Q82 34 93 39
+             V67
+             Q82 62 71 67 Z"
+          fill="none"
+          stroke="#F5E6D3"
+          stroke-width="1.5"/>
+
+    <!-- Song bien -->
+    <path d="M19 84
+             Q39 72 60 84
+             T101 84
+             M25 93
+             Q43 82 60 93
+             T95 93"
+          fill="none"
+          stroke="#64CCC5"
+          stroke-width="2"
+          stroke-linecap="round"/>
+
+    <text x="60" y="108"
+          fill="#A8CBC4"
+          font-family="Georgia, serif"
+          font-size="7"
+          text-anchor="middle"
+          letter-spacing="3">0601</text>
+
+</svg>

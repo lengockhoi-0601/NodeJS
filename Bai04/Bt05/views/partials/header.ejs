@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= pageTitle %> | KHOI OCEAN LIBRARY</title>
+
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="/style.css">
+
+    <script>
+        try {
+            const theme = localStorage.getItem('ocean-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        } catch (error) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    </script>
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="/books" class="brand">
+
+                <img
+                    src="/assets/logo.svg"
+                    alt="Khoi Ocean Library Logo"
+                    class="brand-logo"
+                >
+
+                <div class="brand-text">
+                    <h1>KHOI OCEAN<span>.</span></h1>
+                    <p>LIBRARY / EST. 0601</p>
+                </div>
+
+            </a>
+
+            <nav class="main-nav">
+
+                <a href="/books"
+                   class="nav-item <%= activePage === 'books' ? 'active' : '' %>">
+                    <i class="fa-solid fa-house"></i>
+                    Trang chủ
+                </a>
+
+                <a href="/books#collection"
+                   class="nav-item">
+                    <i class="fa-solid fa-book-open"></i>
+                    Bộ sưu tập
+                </a>
+
+                <a href="/books/add"
+                   class="nav-item <%= activePage === 'add' ? 'active' : '' %>">
+                    <i class="fa-solid fa-plus"></i>
+                    Thêm sách
+                </a>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    id="favoriteToggle"
+                    class="header-button"
+                    title="Sách yêu thích"
+                    aria-label="Sách yêu thích"
+                    aria-pressed="false"
+                >
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <button
+                    type="button"
+                    id="themeToggle"
+                    class="header-button theme-button"
+                    title="Chuyển chế độ giao diện"
+                    aria-label="Chuyển chế độ giao diện"
+                >
+                    <i class="fa-regular fa-moon"></i>
+                    <span>Night</span>
+                </button>
+
+                <div class="profile-avatar" title="Lê Ngọc Khôi">
+                    K
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="site-main">

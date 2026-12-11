@@ -1,0 +1,133 @@
+
+<%- include('partials/header', {
+    pageTitle: 'Thông báo lỗi',
+    activePage: ''
+}) %>
+
+<section class="error-section container">
+
+    <div class="error-card">
+
+        <div class="error-decoration error-decoration-one"></div>
+        <div class="error-decoration error-decoration-two"></div>
+
+        <img
+            src="/assets/logo.svg"
+            alt="Khoi Ocean Library"
+            class="error-logo"
+        >
+
+        <span class="section-eyebrow">
+            THE SIGNATURE EDITION / 0601
+        </span>
+
+        <div class="error-illustration">
+
+            <i class="fa-regular fa-compass"></i>
+
+        </div>
+
+        <div class="error-code">
+
+            <%= status %>
+
+        </div>
+
+        <% if (Number(status) === 404) { %>
+
+            <h1>
+                Lạc giữa đại dương<span>.</span>
+            </h1>
+
+            <p class="error-description">
+                Có vẻ như bạn đã đi xa khỏi
+                hải trình tri thức của mình.
+            </p>
+
+        <% } else { %>
+
+            <h1>
+                Hải trình tạm gián đoạn<span>.</span>
+            </h1>
+
+            <p class="error-description">
+                Đã xảy ra sự cố trong quá trình xử lý.
+                Vui lòng thử lại sau.
+            </p>
+
+        <% } %>
+
+        <div class="error-message">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <span><%= message %></span>
+
+        </div>
+
+        <div class="error-actions">
+
+            <a href="/books" class="btn btn-primary">
+
+                <i class="fa-solid fa-house"></i>
+
+                Về trang chủ
+
+            </a>
+
+            <a href="/books#collection"
+               class="btn btn-outline">
+
+                <i class="fa-solid fa-book-open"></i>
+
+                Khám phá bộ sưu tập
+
+            </a>
+
+        </div>
+
+        <div class="error-signature">
+
+            <i class="fa-solid fa-water"></i>
+
+            <span>
+                EVERY JOURNEY HAS A NEW BEGINNING
+            </span>
+
+        </div>
+
+        <div class="error-wave">
+
+            <svg viewBox="0 0 1000 120"
+                 preserveAspectRatio="none"
+                 aria-hidden="true">
+
+                <path
+                    class="error-wave-back"
+                    d="M0 40
+                       Q125 0 250 40
+                       T500 40
+                       T750 40
+                       T1000 40
+                       V120 H0Z">
+                </path>
+
+                <path
+                    class="error-wave-front"
+                    d="M0 75
+                       Q125 35 250 75
+                       T500 75
+                       T750 75
+                       T1000 75
+                       V120 H0Z">
+                </path>
+
+            </svg>
+
+        </div>
+
+    </div>
+
+</section>
+
+<%- include('partials/footer') %>
