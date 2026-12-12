@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Lê Ngọc Khôi">
+    <title>Khoi Task Manager</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="logo">K.</div>
+            <div>
+                <strong>Khoi Workspace</strong>
+                <small>Personal Productivity</small>
+            </div>
+        </div>
+
+        <div class="workspace-label">
+            <span>PERSONAL WORKSPACE</span>
+        </div>
+
+        <p class="nav-label">QUẢN LÝ CÔNG VIỆC</p>
+
+        <nav>
+            <button class="nav-item active" data-filter="all">
+                <i class="fa-solid fa-house"></i>
+                <span>Tổng quan</span>
+                <span class="nav-count" id="navTotal">0</span>
+            </button>
+
+            <button class="nav-item" data-filter="pending">
+                <i class="fa-regular fa-circle"></i>
+                <span>Chưa thực hiện</span>
+                <span class="nav-count" id="navPending">0</span>
+            </button>
+
+            <button class="nav-item" data-filter="in-progress">
+                <i class="fa-regular fa-clock"></i>
+                <span>Đang thực hiện</span>
+                <span class="nav-count" id="navProgress">0</span>
+            </button>
+
+            <button class="nav-item" data-filter="completed">
+                <i class="fa-regular fa-circle-check"></i>
+                <span>Đã hoàn thành</span>
+                <span class="nav-count" id="navCompleted">0</span>
+            </button>
+
+            <button class="nav-item" data-filter="high">
+                <i class="fa-solid fa-flag"></i>
+                <span>Ưu tiên cao</span>
+                <span class="nav-count" id="navHigh">0</span>
+            </button>
+        </nav>
+
+        <p class="nav-label">TÙY CHỈNH</p>
+
+        <button class="nav-item" id="themeBtn">
+            <i class="fa-regular fa-moon"></i>
+            Chế độ tối
+        </button>
+
+        <div class="sidebar-note">
+            <i class="fa-solid fa-seedling"></i>
+            <h4>One day at a time.</h4>
+            <p>Tiến bộ mỗi ngày, dù chỉ một chút.</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">LK</div>
+            <div>
+                <strong>Lê Ngọc Khôi</strong>
+                <small>CDCNTT18B16</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <button id="menuBtn" class="icon-btn" aria-label="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <i class="fa-regular fa-folder"></i>
+                <span>Workspace</span>
+                <i class="fa-solid fa-chevron-right"></i>
+                <strong>My Tasks</strong>
+            </div>
+
+            <div class="topbar-right">
+                <i class="fa-regular fa-calendar"></i>
+                <span id="currentDate"></span>
+                <div class="mini-avatar">LK</div>
+            </div>
+
+        </header>
+
+        <!-- PREMIUM COVER -->
+        <section class="cover">
+            <div class="cover-decoration"></div>
+
+            <div class="cover-text">
+                <span class="cover-label">
+                    THE PRODUCTIVITY SPACE
+                </span>
+
+                <h2>Small steps.<br>Great things.</h2>
+
+                <p>Make space for what matters.</p>
+            </div>
+
+            <div class="cover-number">01.</div>
+        </section>
+
+        <div class="container">
+
+            <!-- PAGE INTRO -->
+            <section class="intro">
+
+                <div class="page-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+
+                <div class="intro-heading">
+                    <div>
+                        <span class="eyebrow">
+                            MY PERSONAL WORKSPACE
+                        </span>
+
+                        <h1>Khoi Task Manager</h1>
+
+                        <p>
+                            Sắp xếp công việc, tập trung mục tiêu
+                            và hoàn thiện bản thân mỗi ngày.
+                        </p>
+                    </div>
+
+                    <span class="workspace-badge">
+                        <i class="fa-solid fa-circle"></i>
+                        Personal
+                    </span>
+                </div>
+
+                <div class="callout">
+
+                    <div class="callout-icon">
+                        <i class="fa-regular fa-sun"></i>
+                    </div>
+
+                    <div>
+                        <strong id="greeting">
+                            Xin chào, Khôi!
+                        </strong>
+
+                        <p>
+                            Hôm nay là một cơ hội mới để
+                            hoàn thành những mục tiêu của bạn.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- OVERVIEW -->
+            <section class="overview">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR PRODUCTIVITY</span>
+                        <h2>Tổng quan công việc</h2>
+                    </div>
+
+                    <span class="live-label">
+                        <i class="fa-solid fa-circle"></i>
+                        Live data
+                    </span>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-icon total-color">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+
+                        <span>Tổng công việc</span>
+                        <h3 id="totalTasks">0</h3>
+                        <small>Tất cả công việc cá nhân</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon pending-color">
+                            <i class="fa-regular fa-circle"></i>
+                        </div>
+
+                        <span>Chưa thực hiện</span>
+                        <h3 id="pendingTasks">0</h3>
+                        <small>Đang chờ thực hiện</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon progress-color">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+
+                        <span>Đang thực hiện</span>
+                        <h3 id="progressTasks">0</h3>
+                        <small>Tiếp tục cố gắng</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon completed-color">
+                            <i class="fa-regular fa-circle-check"></i>
+                        </div>
+
+                        <span>Đã hoàn thành</span>
+                        <h3 id="completedTasks">0</h3>
+                        <small>Những mục tiêu đạt được</small>
+                    </article>
+
+                </div>
+
+                <!-- ANALYTICS -->
+                <div class="analytics-grid">
+
+                    <article class="progress-card">
+
+                        <div class="progress-header">
+                            <div>
+                                <span class="eyebrow">YOUR PROGRESS</span>
+                                <h3>Tiến độ hoàn thành</h3>
+                            </div>
+
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+
+                        <div class="progress-value" id="progressPercent">
+                            0%
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+
+                        <p id="progressText">
+                            Bạn chưa có công việc nào.
+                        </p>
+
+                        <div class="progress-quote">
+                            <i class="fa-solid fa-quote-left"></i>
+                            Progress, not perfection.
+                        </div>
+
+                    </article>
+
+                    <article class="distribution-card">
+
+                        <div class="progress-header">
+                            <div>
+                                <span class="eyebrow">TASK DISTRIBUTION</span>
+                                <h3>Phân bố công việc</h3>
+                            </div>
+                        </div>
+
+                        <div class="distribution-content">
+
+                            <div class="donut-chart" id="donutChart">
+                                <div class="donut-center">
+                                    <strong id="donutTotal">0</strong>
+                                    <small>Công việc</small>
+                                </div>
+                            </div>
+
+                            <div class="chart-legend">
+
+                                <div class="legend-item">
+                                    <span class="legend-dot pending-dot"></span>
+                                    <span>Chưa thực hiện</span>
+                                    <strong id="legendPending">0</strong>
+                                </div>
+
+                                <div class="legend-item">
+                                    <span class="legend-dot progress-dot"></span>
+                                    <span>Đang thực hiện</span>
+                                    <strong id="legendProgress">0</strong>
+                                </div>
+
+                                <div class="legend-item">
+                                    <span class="legend-dot completed-dot"></span>
+                                    <span>Đã hoàn thành</span>
+                                    <strong id="legendCompleted">0</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- TASK MANAGEMENT -->
+            <section class="task-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">MY TASKS</span>
+                        <h2>Công việc của tôi</h2>
+                        <p>Quản lý mọi mục tiêu tại một nơi.</p>
+                    </div>
+
+                    <button class="btn btn-primary" id="addBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        Thêm công việc
+                    </button>
+
+                </div>
+
+                <!-- SEARCH & FILTER -->
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="search"
+                            id="searchInput"
+                            placeholder="Tìm kiếm công việc..."
+                            autocomplete="off"
+                            aria-label="Tìm kiếm công việc">
+                    </div>
+
+                    <select id="statusFilter" aria-label="Trạng thái">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="pending">Chưa thực hiện</option>
+                        <option value="in-progress">Đang thực hiện</option>
+                        <option value="completed">Đã hoàn thành</option>
+                    </select>
+
+                    <select id="priorityFilter" aria-label="Ưu tiên">
+                        <option value="">Tất cả ưu tiên</option>
+                        <option value="high">Cao</option>
+                        <option value="medium">Trung bình</option>
+                        <option value="low">Thấp</option>
+                    </select>
+
+                    <select id="sortFilter" aria-label="Sắp xếp">
+                        <option value="newest">Mới nhất</option>
+                        <option value="oldest">Cũ nhất</option>
+                        <option value="deadline">Thời hạn gần nhất</option>
+                        <option value="priority">Ưu tiên cao nhất</option>
+                        <option value="title">Tên công việc A-Z</option>
+                    </select>
+
+                    <button class="btn btn-secondary"
+                        id="resetBtn"
+                        title="Đặt lại bộ lọc"
+                        aria-label="Đặt lại bộ lọc">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+
+                </div>
+
+                <!-- VIEW OPTIONS -->
+                <div class="view-bar">
+
+                    <div class="view-buttons">
+
+                        <button class="view-btn active" id="tableView">
+                            <i class="fa-solid fa-table-list"></i>
+                            Bảng
+                        </button>
+
+                        <button class="view-btn" id="cardView">
+                            <i class="fa-solid fa-grip"></i>
+                            Thẻ
+                        </button>
+
+                        <button class="view-btn" id="kanbanView">
+                            <i class="fa-solid fa-table-columns"></i>
+                            Kanban
+                        </button>
+
+                    </div>
+
+                    <span id="taskCount">0 công việc</span>
+
+                </div>
+
+                <div id="taskList">
+
+                    <div class="empty-state">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <h3>Đang tải công việc...</h3>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer>
+
+                <div class="footer-brand">
+                    <div class="logo">K.</div>
+                    <div>
+                        <strong>Khoi Task Manager</strong>
+                        <p>Designed for a better everyday.</p>
+                    </div>
+                </div>
+
+                <div class="footer-info">
+                    <p>Lê Ngọc Khôi · CDCNTT18B16</p>
+                    <p>Node.js · Express · MongoDB · RESTful API</p>
+                    <p>© 2026 Khoi Workspace</p>
+                </div>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <!-- ADD / EDIT MODAL -->
+    <dialog class="modal" id="taskModal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="eyebrow">TASK MANAGEMENT</span>
+                <h2 id="modalTitle">Thêm công việc</h2>
+            </div>
+
+            <button type="button" class="icon-btn" id="closeModalBtn"
+                aria-label="Đóng">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <form id="taskForm">
+
+            <input type="hidden" id="taskId">
+
+            <div class="form-group">
+                <label for="title">Tên công việc *</label>
+
+                <input type="text"
+                    id="title"
+                    placeholder="Bạn cần làm gì?"
+                    autocomplete="off"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Mô tả</label>
+
+                <textarea id="description"
+                    rows="4"
+                    placeholder="Thêm nội dung chi tiết..."></textarea>
+            </div>
+
+            <div class="form-group">
+
+                <label for="deadline">Thời hạn *</label>
+
+                <div class="date-input-wrapper">
+
+                    <input type="text"
+                        id="deadline"
+                        placeholder="dd/mm/yyyy"
+                        autocomplete="off"
+                        required>
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                </div>
+
+                <small class="form-hint">
+                    Ngày / Tháng / Năm (dd/mm/yyyy)
+                </small>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="priority">Mức ưu tiên</label>
+
+                    <select id="priority">
+                        <option value="low">Thấp</option>
+                        <option value="medium" selected>Trung bình</option>
+                        <option value="high">Cao</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="status">Trạng thái</label>
+
+                    <select id="status">
+                        <option value="pending" selected>Chưa thực hiện</option>
+                        <option value="in-progress">Đang thực hiện</option>
+                        <option value="completed">Đã hoàn thành</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn btn-secondary" id="cancelBtn">
+                    Hủy
+                </button>
+
+                <button type="submit" class="btn btn-primary" id="saveBtn">
+                    <i class="fa-solid fa-check"></i>
+                    Lưu công việc
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- DETAIL MODAL -->
+    <dialog class="modal" id="detailModal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="eyebrow">TASK INFORMATION</span>
+                <h2>Chi tiết công việc</h2>
+            </div>
+
+            <button class="icon-btn" id="closeDetailBtn"
+                aria-label="Đóng">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div id="detailContent"></div>
+
+    </dialog>
+
+    <!-- DELETE CONFIRMATION -->
+    <dialog class="modal delete-modal" id="deleteModal">
+
+        <div class="delete-icon">
+            <i class="fa-regular fa-trash-can"></i>
+        </div>
+
+        <h2>Xóa công việc?</h2>
+
+        <p>
+            Công việc này sẽ bị xóa khỏi danh sách.
+            Thao tác này không thể hoàn tác.
+        </p>
+
+        <div class="modal-actions">
+
+            <button class="btn btn-secondary" id="cancelDeleteBtn">
+                Hủy bỏ
+            </button>
+
+            <button class="btn btn-danger" id="confirmDeleteBtn">
+                <i class="fa-regular fa-trash-can"></i>
+                Xóa công việc
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/vn.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
